@@ -79,6 +79,7 @@ def plan(a):
         "evidence_v2",
         "physical_v2",
         "liu",
+        "lopes_density",
         "diagnostics_v2",
         "figures_v2",
         "equal_response",

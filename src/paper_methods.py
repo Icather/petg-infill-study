@@ -330,6 +330,54 @@ def external():
             True,
         ),
     )
+    from paper_v2 import ROOT, load
+
+    original = load(ROOT / "data/external/lopes.csv")
+    bends = tabledata("lopes_density")
+    panel = tabledata("lopes_timing")
+    timing_patterns = ("grid", "zig-zag", "triangles", "octagramspiral", "hilbertcurve")
+    a, b = [one(bends, pattern="honeycomb", direction="Y", density=x) for x in (10, 15)]
+    yield page(
+        "已发表试验",
+        "提高填充密度后，两个方向的结果有时相反",
+        paper(3)
+        + "　Lopes 等，图 5、8 与表 2　·　"
+        + data("lopes_density")
+        + "　·　"
+        + data("lopes_timing"),
+        aim(
+            "同一研究比较了两种填充的密度梯度。试样采用 1.2 mm 喷嘴与 0.60 mm 层高。X 和 Y 是该文的两个加载方向，X 与打印层面平行，Y 与层面垂直。"
+        ),
+        chart("lopes_density"),
+        paragraph(
+            f"蜂窝从 10% 增至 15%，X 向柱高由 13.5 增至 15.3 kN，Y 向则从 {float(a['force_kN']):.1f} 降至 {float(b['force_kN']):.1f} kN。Y 向两组极值范围重叠，仅凭图中的差别无法确认均值降低。"
+        ),
+        "<h3>图案比较　·　板件估时与弯曲试样分别测算</h3>",
+        tab(
+            ["读数", *[LABELS[p] for p in timing_patterns]],
+            [
+                [
+                    f"{d}% h/m³",
+                    *[one(panel, pattern=p, density=d)["h_per_m3"] for p in timing_patterns],
+                ]
+                for d in (5, 15, 25)
+            ]
+            + [
+                [
+                    f"25% {axis} kN",
+                    *[val(one(original, pattern=p)[f"fig5_{axis}_kN"], 1) for p in timing_patterns],
+                ]
+                for axis in ("X", "Y")
+            ],
+        ),
+        small(
+            "表 2 中三种密度的直线、三角形、八角螺旋工时均介于网格和希尔伯特之间。图中 Stars 为原研究的独立图案。"
+        ),
+        call(
+            "在 25% 时，再要求图 5 两向破坏力都介于两端，留下直线和三角形。板件时间无法作为折断试样的逐件计时，破坏力也不表示第一条可见裂纹的起始载荷。",
+            True,
+        ),
+    )
     L = tabledata("liu")
     yield page(
         "已发表试验",
