@@ -98,7 +98,7 @@ def compare(st):
         geo = range(2) if axis not in MODES else (MODES.index(axis) // 2,)
         for p in LABELS:
             valid = np.flatnonzero(ok & (st.p == PN[p]))
-            for w in (0, *range(2, 9)):
+            for w in (0, *range(1, 9)):
                 ids = valid[st.w[valid] == w] if w else valid
                 for rule, y in targets(st, axis):
                     for j in geo:
@@ -121,7 +121,7 @@ def bracket(st):
     for j, axis in enumerate(MODES):
         x, roof = component(st, axis)
         c = 2 * (j // 2)
-        for w in range(2, 9):
+        for w in range(1, 9):
             for d in range(1, 100):
                 a, b = [st.loc[w, d, p] for p in ("grid", "hilbertcurve")]
                 lo, hi = sorted((x[a], x[b]))

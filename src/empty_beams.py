@@ -25,7 +25,7 @@ def main(exe, cache):
     records = []
     for s in SHAPES:
         h = 12 if s == "beam" else 6
-        for w in range(2, 9):
+        for w in range(1, 9):
             case = (s, w, 0, "grid", 1)
             run(exe, cache, cfg, case)
             r = json.loads((cache / (key(case) + ".json")).read_text("utf-8"))
@@ -35,7 +35,7 @@ def main(exe, cache):
             lines, roles, n, ns = strokes(raw)
             assert n == h * 5 and ns == 0
             q, stats = voxel(lines, height=h)
-            if w == 2:
+            if w == 1:
                 engine = Elastic(q.shape)
                 base = solve_one(engine, np.ones(q.shape))
             res = solve_one(engine, q.astype(float) / 16000)

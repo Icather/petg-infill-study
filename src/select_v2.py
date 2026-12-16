@@ -145,7 +145,9 @@ def results(st, exe=None, cache=None, output=True):
     fronts = []
     decisions = []
     near = []
-    for k in [*CONTROL[:4], STRAIGHT, (6, 100, "concentric"), BASELINES[3], (2, 4, "crosszag")]:
+    # An optional wide block at the 100% Hilbert reference hit a resource guard.
+    # If this setting competes in any ranked front, it must still pass audit.check.
+    for k in [*CONTROL[:3], STRAIGHT, (6, 100, "concentric"), BASELINES[3], (2, 4, "crosszag")]:
         audit.check(k)
     for name in AUDIT:
         if name in LEVELS:

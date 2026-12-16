@@ -139,6 +139,10 @@ def run_case(box, rho, options):
 def study_cases(early):
     chosen = list(ANCHORS)
     if not early:
+        for pat in ("hilbertcurve", "concentric", "zig-zag"):
+            for w in (1, 2, 4, 8):
+                if (w, 100, pat) not in chosen:
+                    chosen.append((w, 100, pat))
         for table in ("five_levels", "alternatives"):
             for r in read("results/v2/" + table + ".csv"):
                 if r["status"] == "eligible" and setting(r) not in chosen:
@@ -150,7 +154,13 @@ def run_all(orig, root, exe, early=False, only=None):
     chosen = study_cases(early)
     refs = {r["case"]: r["paths_sha256"] for r in read("data/v2/voxel.csv")}
     if not early:
-        refs.update({r["case"]: r["paths_sha256"] for r in read("data/v2/integer.csv")})
+        refs.update(
+            {
+                r["case"]: r["paths_sha256"]
+                for f in ("integer", "one")
+                for r in read(f"data/v2/{f}.csv")
+            }
+        )
     folder = root / "variants"
     folder.mkdir(exist_ok=True, parents=True)
     start = time.monotonic()

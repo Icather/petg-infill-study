@@ -53,7 +53,7 @@ def key(r):
         (6, 25, "hilbertcurve"),
     ]
     a = (w, d, r["pattern"])
-    wall = [6, 4, 2, 8, 3, 5, 7].index(w)
+    wall = [6, 4, 2, 8, 3, 5, 7, 1].index(w)
     return (
         anchors.index(a) if a in anchors else 100,
         int(d % 5 != 0 and d not in (8, 98, 99)),
@@ -96,23 +96,51 @@ def finish(folder, row, rho, u, mix, info):
     return out
 
 
-def batch(root, selected=None, previous=False, *, integer=False, pending=False, locked=False):
+def batch(
+    root,
+    selected=None,
+    previous=False,
+    *,
+    integer=False,
+    pending=False,
+    locked=False,
+    one=False,
+    opening=False,
+):
     start = time.monotonic()
+    if one:
+        assert not integer
+        root = root / "one"
     if locked:
         assert not pending and not integer
         root = root / "locked"
     folder = root / "solve"
     folder.mkdir(exist_ok=True, parents=True)
+    complete = {}
+    if opening:
+        from opening import lookup, save
+
+        outdir = root / "opening"
+        outdir.mkdir(exist_ok=True, parents=True)
+
+    def finish_case(row, rho, u, mix, info):
+        final = finish(folder, row, rho, u, mix, info)
+        if opening:
+            complete[row["case"]] = save(outdir, final, u, mix, rho, STEP)
+        return final
+
     if pending:
-        assert integer and not previous
+        assert (integer or one) and not previous
         rows = sorted(
             (json.loads(path.read_text("utf8")) for path in (root / "integer").glob("*.json")),
             key=key,
         )
     else:
         stem = "locked" if locked else "integer" if integer else "voxel"
+        if one:
+            stem = "one_locked" if locked else "one"
         rows = sorted(read("data/v2/" + stem + ".csv"), key=key)
-    ideals = [] if (integer or locked) else [base(sh)[1] for sh in CELLS]
+    ideals = [] if (integer or locked or one) else [base(sh)[1] for sh in CELLS]
     if selected:
         rows = [r for r in rows if r["case"] in selected]
         assert len(rows) == len(set(selected))
@@ -122,6 +150,12 @@ def batch(root, selected=None, previous=False, *, integer=False, pending=False, 
     todo = []
     for row in work:
         cache = read_cache(folder, row)
+        if opening and cache:
+            op = lookup(outdir, row["case"], cache)
+            if op:
+                complete[row["case"]] = op
+            else:
+                cache = None
         if cache is None:
             todo.append(row)
         else:
@@ -148,7 +182,7 @@ def batch(root, selected=None, previous=False, *, integer=False, pending=False, 
                 track[done["case"]] = done
                 if not done["converged"]:
                     print("Unconverged", done["case"], flush=True)
-            future = pool.submit(finish, folder, row, rho, u.get(), mix, info)
+            future = pool.submit(finish_case, row, rho, u.get(), mix, info)
             if i < 20 or (i + 1) % 50 == 0:
                 print(
                     i + 1,
@@ -169,11 +203,13 @@ def batch(root, selected=None, previous=False, *, integer=False, pending=False, 
     if bad:
         raise ValueError("Pending convergence: " + str(bad))
     if not selected and not pending:
-        assert len(result) == (1386 if locked else 22352 if integer else 8226)
-        writecsv(
-            DATA / ("fea_locked.csv" if locked else "fea_integer.csv" if integer else "fea.csv"),
-            result,
-        )
+        sizes = {"voxel": 8226, "integer": 22352, "locked": 1386, "one": 4368, "one_locked": 198}
+        assert len(result) == sizes[stem]
+        writecsv(DATA / ("fea.csv" if stem == "voxel" else f"fea_{stem}.csv"), result)
+        if opening:
+            assert len(complete) == len(result)
+            outname = "opening.csv" if stem == "voxel" else f"opening_{stem}.csv"
+            writecsv(DATA / outname, [complete[r["case"]] for r in work])
     print("Solved", len(result), "seconds", round(time.monotonic() - start, 1), flush=True)
 
 
@@ -191,5 +227,18 @@ if __name__ == "__main__":
         help="process the present extension cache, no publication CSV yet",
     )
     p.add_argument("--locked", action="store_true", help="paired skin and skeleton variation")
+    p.add_argument("--one", action="store_true", help="user-requested one-wall arm")
+    p.add_argument(
+        "--opening", action="store_true", help="check both senses of bending and fixed volumes"
+    )
     a = p.parse_args()
-    batch(a.cache, a.case, a.read_only, integer=a.integer, pending=a.pending, locked=a.locked)
+    batch(
+        a.cache,
+        a.case,
+        a.read_only,
+        integer=a.integer,
+        pending=a.pending,
+        locked=a.locked,
+        one=a.one,
+        opening=a.opening,
+    )

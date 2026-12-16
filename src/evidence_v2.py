@@ -97,7 +97,7 @@ def studies():
 def pattern_checks(st, probe=None):
     rows = []
     for src, d, m, g in studies():
-        for w in range(2, 9):
+        for w in range(1, 9):
             for j, geo in enumerate(("beam", "thin")):
                 if not all((w, d, p) in st.loc for p in g):
                     continue
@@ -156,7 +156,7 @@ def trends(st):
         highest = max(obs)
         for d, value in sorted(obs.items()):
             for j, s in enumerate(("beam", "thin")):
-                for w in range(2, 9):
+                for w in range(1, 9):
                     if (w, d, p) not in st.loc or (w, highest, p) not in st.loc:
                         continue
                     i, ref = st.loc[w, d, p], st.loc[w, highest, p]

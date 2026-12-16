@@ -37,6 +37,11 @@ def schedule(early):
     full = {r["pattern"] for r in read("data/v2/voxel.csv") if r["density"] == "100"}
     controls = study_cases(early)
     choices = list(controls)
+    if not early:
+        for p in ("hilbertcurve", "concentric", "zig-zag"):
+            for w in range(1, 9):
+                if (w, 100, p) not in choices:
+                    choices.append((w, 100, p))
     for d in (15, 25, 30, 50, 95, 99, 100):
         for p in LABELS:
             if d == 100 and p not in full:
@@ -79,7 +84,7 @@ def grid(orig, root, exe, job, expected):
         rho = q.astype(float) / 16000
     else:
         lines, _ = toolpath(orig, root, job, exe, expected["paths_sha256"])
-        rho, meta = get(root, name)
+        rho, meta = get(root / "one" if job[1] == 1 else root, name)
         assert meta["encoded_sha256"] == expected["encoded_sha256"]
         shape, step = parameters(job, expected)
     assert rho.shape == shape
@@ -94,7 +99,7 @@ def simulation(orig, root, exe, early=False, foreign=False, limit=None):
     if foreign:
         tasks = external(idata)
     else:
-        for file in ["voxel"] if early else ["voxel", "integer"]:
+        for file in ["voxel"] if early else ["voxel", "integer", "one"]:
             idata.update({r["case"]: r for r in read("data/v2/" + file + ".csv")})
         tasks = schedule(early)
     if limit:

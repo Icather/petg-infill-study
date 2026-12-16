@@ -78,6 +78,10 @@ def merged(full=True, cache=None):
             assert r["case"] not in inputdata
             inputdata[r["case"]] = r
         assert len(inputdata) == 30576
+        for r in feed("data/v2/one.csv"):
+            assert r["case"] not in inputdata and r["walls"] == "1"
+            inputdata[r["case"]] = r
+        assert len(inputdata) == 34944
     if cache:
 
         def subset():
@@ -89,7 +93,7 @@ def merged(full=True, cache=None):
     else:
         files = ["data/v2/fea.csv"]
         if full:
-            files.append("data/v2/fea_integer.csv")
+            files.extend(["data/v2/fea_integer.csv", "data/v2/fea_one.csv"])
         source = (r for f in files for r in feed(f))
     base = {}
     solved = set()
@@ -190,8 +194,12 @@ class Study:
         }
         self.s = self.scores["q99"]
         self.minimum = self.s.min(axis=1)
-        self.balanced = np.isin(self.d, list(BALANCED))
-        self.first = self.balanced | (self.d == 100) | np.array([k in FIRST for k in self.keys])
+        self.balanced = (self.w > 1) & np.isin(self.d, list(BALANCED))
+        self.first = (
+            self.balanced
+            | ((self.d == 100) & (self.w > 1))
+            | np.array([k in FIRST for k in self.keys])
+        )
         assert self.cost.shape == self.support.shape == self.s.shape == (n, 4)
         assert np.isfinite(self.s).all() and self.s.min() > 0 and self.cost.min() > 0
 
@@ -274,11 +282,11 @@ FIRST = {setting(r) for r in feed("data/slice/fine.csv")}
 def load_study(full=True, cache=None):
     st = Study(merged(full, cache), partial=cache is not None)
     if not cache:
-        assert st.n == (15288 if full else 4112)
+        assert st.n == (17472 if full else 4112)
         assert st.first.sum() == 4112
         assert st.balanced.sum() == 22 * 7 * 22
         if full:
-            assert (st.d < 100).sum() == 22 * 7 * 99
+            assert (st.d < 100).sum() == 22 * 8 * 99
     return st
 
 
