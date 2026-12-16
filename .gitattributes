@@ -7,3 +7,5 @@
 *.pdf binary
 *.png binary
 src/paths.py text eol=crlf
+*.cu text eol=lf
+*.svg text eol=lf
