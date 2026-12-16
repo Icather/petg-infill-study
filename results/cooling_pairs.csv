@@ -1,0 +1,9 @@
+shape,walls,density,on_triangles_minus_grid_s,on_triangles_between,on_zig-zag_minus_grid_s,on_zig-zag_between,off_triangles_minus_grid_s,off_triangles_between,off_zig-zag_minus_grid_s,off_zig-zag_between
+short40,2,25,-13,0,-54,0,-13,0,-54,0
+short40,4,25,77,1,24,1,77,1,24,1
+short40,6,25,61,1,-6,0,61,1,-6,0
+short40,8,25,51,1,-5,0,51,1,-5,0
+short160,2,25,182,1,-138,0,182,1,-138,0
+short160,4,25,206,1,-37,0,206,1,-37,0
+short160,6,25,181,1,-105,0,181,1,-105,0
+short160,8,25,193,1,-100,0,193,1,-100,0

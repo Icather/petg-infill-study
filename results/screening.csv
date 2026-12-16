@@ -1,0 +1,10 @@
+level,iteration,setting,passed,small,panel,block
+fit,1,2w-01-adaptivecubic,0,0,0,0
+fit,1,2w-01-supportcubic,0,0,0,0
+fit,1,2w-02-adaptivecubic,0,0,0,0
+fit,1,2w-02-supportcubic,0,0,0,0
+fit,2,2w-04-crosszag,1,1,1,1
+fit,2,2w-05-3dhoneycomb,1,1,1,1
+light,1,3w-15-zig-zag,1,1,1,1
+general,1,4w-30-cubic,1,1,1,1
+high,1,6w-50-cubic,1,1,1,1

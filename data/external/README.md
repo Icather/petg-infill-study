@@ -1,0 +1,27 @@
+# 公开数据及署名
+
+**来源**　Mana Saedan & Watcharapong Tachajapong (2026). *Dataset and Code for: Data-Driven Machine Learning for Uncertainty-Aware Strength Modeling in FDM Additive Manufacturing: A Probabilistic Framework for Reliability-Based Process Optimization of PETG Parts*, version v2-111-conditions, [Zenodo 10.5281/zenodo.22892999](https://doi.org/10.5281/zenodo.22892999). [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). [研究论文](https://doi.org/10.3390/jmmp10100411) §§2.2–2.4、表 1–3、附录 C。原作者未参与本项目，也未为本研究背书。
+
+**改动**　`uts.csv` 仅将原始 `Raw-Data-Set.xlsx` 的 333 行转存为 UTF-8 CSV。保留原列名、数值和行序，省略 Excel 格式。工作簿 SHA-256 为 `88733576a9bcdc7bb1255d0e4fe6c47bf8deed7c3aa133d479cb132fa40ff4a4`。运行 `python src/import_external.py` 可重取，有本地工作簿时可把路径作为第一个参数。分析使用组均值，组内标准差按 n−1 计算。衍生表 `results/external_*.csv`、`results/transfer.csv` 和 `reconstructed.csv` 均需保留上述来源和变更说明。
+
+|列|含义|数据口径|
+|---|---|---|
+|Exp / UTS|工艺组号 / 极限拉伸强度|同组同盘三件，MPa|
+|OR|成形方向|X 平放、Y 侧放、Z 直立，依作者定义|
+|SP / IP|表面图案 / 内部图案|分类变量|
+|NT / LH / LW|喷嘴温度、层高、线宽系数|°C、mm、相对于 0.4 mm 喷嘴的倍率|
+|WL / SL / ID|墙圈数、每侧实心层数、填充率|整数、整数、0–1 比例|
+|VW / VI / VS|墙、填充、表面速度|mm/s|
+|FL|作者的切片耗材字段|原值保留，不作长度或质量计价，不作为主模型输入|
+
+**跨切片器重建**　`reconstructed.csv` 为本项目额外计算。仅取 X 和 Y 各 37 组，试样外形分别为 150 × 15 × 6 和 150 × 6 × 15 mm，X 轴为长边。按照源表指定的墙数、温度、层高、线宽、密度、图案和速度覆盖本地基准，采用 0.85 流量比及 Arachne。初层、表面设置参照仓库存档三个样本工程的参数。使用本仓库 A1 + Studio 模板，保留其余机器、冷却、流量上限和路径生成差异，不是 K1 Max + OrcaSlicer 打印路径复原。使用实际切出层数 × 标称层高作为重建厚度。直立试件长轴不在层面内，排除于该几何重建，仍参加 111 组统计。不得将重建系数换算成 A1 断裂载荷。
+## 另两组公开结果
+
+- **flexure.csv** 根据 D. V. Iacob、D. G. Zisopol、M. Minescu (2025), [Polymers 17, 1645，表 2](https://doi.org/10.3390/polym17121645) 的 PETG 子集重排。s1–s5 为弯曲强度 MPa。层高与密度的表头重命名，均值重新计算，省略再生料组。原文和本表数据均按 [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) 署名。各件打印批次独立性不详，按组描述，不作装车推断。
+- **src/evidence.py 的 contrasts 及 results/welch.csv** 根据 P. Košťál、D. R. Delgado Sobrino、R. Holubek、M. Matúšová (2025), *Effect of infill structure on mechanical properties of 3D printed components*, [J. Phys. Conf. Ser. 3153, 012008，表 1–2](https://doi.org/10.1088/1742-6596/3153/1/012008) 的均值与标准差二次计算。原文与衍生对照按 [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) 署名。各组 n=3，按独立、近似正态及报道的 σ 为样本标准差计算 Welch 区间，未校正多重比较，原始舍入可能改变邻近零的端点。
+
+## 希尔伯特曲线、网格及同机型旁证
+
+- **lopes.csv** 由 L. Lopes、D. Reis、A. Paula Junior、M. Almeida (2023), *Influence of 3D Microstructure Pattern and Infill Density on the Mechanical and Thermal Properties of PET-G Filaments*, [Polymers 15, 2268](https://doi.org/10.3390/polym15102268)，图 5 及表 2 提取与重排。原文和衍生表按 [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) 署名。图 5 的两组柱形在 PDF 第 7 页，0 与 25 kN 的网格线纵坐标约为 394.12 与 276.11 pt。将各柱顶线性换算为 kN。CSV 中小数位为检查提取过程保留，不代表实验分辨率。表 2 的 h/m³ 与 kg/m³ 为面板切片归一化估计。仅取 25% 行。见 [digitize.py](../../src/digitize.py)，使用 PyMuPDF 2.2 读取出版 PDF。输入 SHA-256 为 137e96b7ec14cb0520f39039e641eebc8f6fe0011ac43883657244cf31074d44。重新下载的 PDF 若重新打包，须比对图号和刻度。
+- **Purba_UTS 秩次与均值** 根据 A. S. Purba、N. F. P. Leksonowati、A. F. A. Santoso、Mutiarani、N. Pamungkas、W. Stefani、M. M. Manurung、N. H. Batubara (2025), *Effect of Infill Patterns on Tensile Strength and Production Efficiency in PETG 3D Printing*, [ICAE 2025，表 1–2](https://doi.org/10.2991/978-94-6463-982-7_24) 按表 1 的三个观测重新取算术平均、排序。有关原作及所引用的衍生内容须注意原作的 [CC BY-NC 4.0 非商业性许可](https://creativecommons.org/licenses/by-nc/4.0/)。未再分发该文插图、全文或完整原表。图案名称映射仅为同名比较。组内样本离散度差异较大，尤其是同心组。网格、三角形的均值与论文平均栏不完全相同，说明见[证据核查](../../docs/evidence.md)。
+- **challenge.csv、challenge_predictions.csv、pattern_check.csv、lopes 结果表** 均为本研究的二次计算。前两项使用 Zenodo 111 组中的 74 组，后两项涉及上面注明的出版物。出处、许可和处理说明应随相关数据一同保留。所有原作者均未对本研究提供背书。

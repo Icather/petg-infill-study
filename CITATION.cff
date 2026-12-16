@@ -1,0 +1,18 @@
+cff-version: 1.2.0
+message: "Please cite the version used and separately acknowledge the original data sources listed in data/external/README.md."
+title: "拓竹 A1 的 PETG 稀疏填充研究"
+type: software
+authors:
+  - name: "Icather"
+    website: "https://github.com/Icather"
+version: "1.0.0"
+date-released: "2026-12-16"
+repository-code: "https://github.com/Icather/petg-infill-study"
+url: "https://github.com/Icather/petg-infill-study/releases/tag/v1.0.0"
+abstract: "Reproducible Bambu Studio cost and geometry screening of 3,153 PETG infill configurations with published experimental data, sensitivity analysis, and prospective physical-test plans."
+keywords:
+  - PETG
+  - infill
+  - fused filament fabrication
+  - Bambu Studio
+  - Bambu Lab A1

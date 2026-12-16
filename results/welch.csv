@@ -1,0 +1,6 @@
+first,second,delta_MPa,df,low,high
+cubic30,rect30,4.8,4.0,2.53304,7.06696
+honeycomb30,cubic30,1.0,3.9564,-1.166,3.166
+rect30,rect15,14.2,3.87402,11.66362,16.73638
+gyroid30,gyroid15,15.6,3.89334,12.84047,18.35953
+cubic30,gyroid30,2.7,3.75307,0.00127,5.39873

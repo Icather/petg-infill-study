@@ -1,0 +1,13 @@
+pattern,between_time,between_X,between_Y,joint_X,joint_Y,joint_both,joint_gap_0p5
+3dhoneycomb,0,1,0,0,0,0,0
+concentric,0,0,1,0,0,0,0
+cubic,1,1,0,1,0,0,0
+grid,0,0,0,0,0,0,0
+gyroid,1,1,0,1,0,0,0
+hilbertcurve,0,0,0,0,0,0,0
+honeycomb,0,0,0,0,0,0,0
+line,1,1,0,1,0,0,0
+octagramspiral,1,0,1,0,1,0,0
+zig-zag,1,1,1,1,1,1,1
+stars,1,0,0,0,0,0,0
+triangles,1,1,1,1,1,1,1

@@ -1,0 +1,124 @@
+<!doctype html><html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>PETG 四档参数实验室 · A1</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f3f5f7;color:#132f42;font:15px/1.65 'Microsoft YaHei UI','PingFang SC',sans-serif;font-variant-numeric:tabular-nums}
+main{max-width:1130px;margin:0 auto;padding:24px}h1,h2,p{margin:0}h1{font-size:32px;line-height:1.45;letter-spacing:1px}h2{font-size:19px}small,.note{color:#4c6777;font-size:13px}header{margin:0 0 23px}header small{letter-spacing:1.4px;color:#137465;font-weight:700}
+#tabs,.grid,.metric,.controls{display:grid;gap:14px}#tabs{grid-template-columns:repeat(4,1fr)}button,select{font:inherit;border-radius:9px;border:1px solid #c7d4db;cursor:pointer;color:inherit;background:white;padding:7px 10px}button{text-align:left;padding:14px 16px;line-height:1.65}button b,button span{display:block}button b{font-size:17px}button[aria-pressed=true]{background:#113745;color:white;border-color:#113745}button[aria-pressed=true] span{color:#a9f0d6}button:hover{border-color:#008c72}section{background:#fff;border-radius:13px;padding:20px;border:1px solid #dbe4e9;margin-top:16px}
+.grid{grid-template-columns:1.3fr 1fr}.grid>*{min-width:0}.controls{grid-template-columns:repeat(3,minmax(0,1fr));margin-bottom:12px}label{font-size:13px;color:#426476}select{display:block;width:100%;color:#133144;margin-top:4px}#pick{font-size:25px;color:#006e59;font-weight:700}#why{color:#33526a}.metric{grid-template-columns:repeat(3,1fr);margin:12px 0}.metric div{background:#eff5f5;border-radius:8px;padding:12px}.metric strong{font-size:20px;display:block}
+svg{width:100%;display:block;overflow:visible}table{width:100%;border-collapse:collapse;text-align:right;font-size:14px;white-space:nowrap}th,td{padding:9px 6px;border-bottom:1px solid #e8ecef}th{color:#496576;font-weight:500}th:first-child,td:first-child{text-align:left}tr.best{color:#006c57;font-weight:bold;background:#eef8f4}.sc{overflow-x:auto}#detail{font-size:14px;background:#f4f7f9;border-radius:7px;padding:12px}#focusNote{background:#fff8ed;border-left:3px solid #dc8c23;padding:10px 15px;margin-top:14px}footer{margin:16px 0 8px;font-size:12px;color:#526b7c}.legend span{margin-right:12px}.dot{color:#108571}a{color:#006e59}summary{cursor:pointer}details p{margin:8px 0}#entire{min-width:700px}
+@media(max-width:800px){main{padding:12px}.grid{grid-template-columns:1fr;gap:0}section{padding:14px}#tabs{grid-template-columns:repeat(2,1fr);gap:7px}.controls{grid-template-columns:1fr}h1{font-size:25px}.metric{gap:6px}.metric div{padding:7px}.metric strong{font-size:16px}button{padding:11px;font-size:13px}#pick{font-size:21px}}
+.options{display:flex;align-items:center;flex-wrap:wrap;gap:8px 22px;margin:0 0 12px}.options label{display:flex;align-items:center;gap:5px}input{accent-color:#008469}.options button{padding:4px 10px;color:#0d6556;font-size:13px}#sizes .bar{display:block;background:#a7bece;height:7px;border-radius:6px}#sizes .mid .bar{background:#00836a}#sizes .edge .bar{background:#d58021}#sizes td{padding:6px}#sizes .mid td:first-child{color:#00654f}#sizes .edge{font-weight:bold;background:#fff8eb}#sizes .chart{min-width:125px;width:28%}#sizes table{min-width:650px}#sizes .controls{margin:12px 0}#sizes select{font-size:14px}#match{background:#f0f8f6;border-radius:7px;margin:12px 0;padding:10px 13px}#evidence{margin:8px 0}input[type=checkbox]{width:16px;height:16px}summary{font-weight:bold}p{overflow-wrap:anywhere}
+#finalCard{margin:15px 0 5px;padding:13px 18px;background:#e6f3ef;border-left:3px solid #087a65;border-radius:6px}#finalCard b{font-size:18px;color:#006354}#finalCard p{font-size:14px}#finalCard small{display:block;margin-top:3px}
+</style>
+<main><header><small>PETG / 2026.12　·　BAMBU STUDIO　·　V1.0</small><h1>四种用途，怎样省时间和耗材？</h1>
+<p>3,153 组参数 × 两种平放梁。另用三种封闭外形复核有竞争力的候选。本页不提供额定承载力，可离线使用。</p></header>
+<div id="tabs"></div><div id="finalCard"></div>
+<p class="note" style="margin-top:8px">上方为五种外形共同筛选的试打建议，下方是两种梁的独立重算区。<a href="#sizes">直接比较 22 种图案的每层时间 ↓</a></p>
+<section style="margin:12px 0;padding:12px 18px"><details id="risk"><summary>如果禁用参照，或改变承力门槛，推荐会变吗？</summary>
+<p class="note">以下独立于两梁交互区。保留三种额外外形的顶面要求，另测量承力几何门槛上下变化 5% 的影响。各情景都重新选择。百分数不能转化为承载力。</p>
+<div class="sc"><table><thead><tr><th>当前用途的复核</th><th>选择</th><th>12 mm 梁</th><th>6 mm 梁</th></tr></thead><tbody id="stress"></tbody></table></div>
+<p id="ties" class="note"></p></details></section>
+<section><h2>两种梁的参数实验</h2><p class="note" style="margin-bottom:12px">默认使用 2,471 组均衡网格与边界对照。可选加入 682 个局部整数密度点。此处不要求通过另外三种外形，以便观察外形复核带来的差异。</p><div class="controls"><label>参与决策的试件<select id="shape"><option value="both">两种梁都满足</option><option value="beam">只看 12 mm 厚梁</option><option value="thin">只看 6 mm 薄梁</option></select></label>
+<label>成本偏好<select id="cost"><option value="balance">兼顾各项成本 · 最小化最大超额</option><option value="1">只优先省时</option><option value="0.75">时间 75% · 用料 25%</option><option value="0.5">时间 50% · 用料 50%</option><option value="0.25">时间 25% · 用料 75%</option><option value="0">只优先省料</option></select></label>
+<label>筛选门槛<select id="scale"><option value="1">保持参照</option><option value="1.05">收紧 5%</option><option value="0.95">放宽 5%</option></select></label></div>
+<div class="options"><label><input type="checkbox" id="fine"> 加入整数密度补点</label><label><input type="checkbox" id="multi" checked> 四个面内方向均达标</label><label><input type="checkbox" id="roof" checked> 加上封顶连续无支承段限制</label><label><input type="checkbox" id="special"> 排除闪电与支撑立方体</label><button id="reset">恢复默认</button></div>
+<div id="pick" role="status"></div><p id="why"></p><p id="focusNote"></p></section>
+<div class="grid"><section><h2>耗时与用料分布</h2><label>图中显示的截面<select id="plane"><option value="beam">160 × 24 × 12 mm</option><option value="thin">160 × 24 × 6 mm</option></select></label>
+<div id="plot"></div><div class="note legend"><span style="color:#778995">● 未入选</span><span class="dot">● 满足条件</span><span style="color:#c26b10">◎ 当前优选</span>时间与质量均为切片估计</div></section>
+<section><h2>候选排名</h2><div class="metric" id="metrics"></div><div class="sc"><table><thead><tr><th>圈数 / 密度 / 图案</th><th>分钟</th><th>克</th><th>得分 ↓</th></tr></thead><tbody id="best"></tbody></table></div><div id="detail"></div></section></div>
+<section id="sizes"><h2>哪些图案的耗时介于网格与希尔伯特之间？</h2>
+<p class="note">两种底面均采用 50 个内部层、6 圈墙、1 层底、无顶，先扣除同尺寸的空心件。图中时间与用料仅指增量。改变底面或密度可查看排序变化。</p>
+<div class="controls"><label>底面尺寸<select id="edge"><option value="160">160 × 160 mm</option><option value="40">40 × 40 mm</option></select></label>
+<label>填充密度<select id="pct"><option value="15">15%</option><option value="25" selected>25%</option><option value="30">30%</option><option value="50">50%</option></select></label>
+<label>显示范围<select id="filter"><option value="all">显示全部图案</option><option value="mid">只显示居中项和两端</option></select></label></div>
+<div id="match"></div>
+<p id="evidence" class="note"></p>
+<div class="sc"><table><thead><tr><th>图案</th><th class="chart">每层增量</th><th>秒 / 层</th><th>50 层增量 g</th><th>空心占比</th><th>时间排序</th></tr></thead><tbody id="ordered"></tbody></table></div>
+<p class="note">空心占比 = 同尺寸空心总秒数 ÷ 当前总秒数。增量包括空移和工艺改变。无顶件不能评价闪电或支撑立方体的顶面支承效果。仅按时间居中不能推断强度居中。</p></section>
+<section id="walls"><h2>墙圈数与短层冷却，会改变上面的判断吗？</h2>
+<p class="note">跟随上方底面和密度。四种图案各减去同尺寸、同墙数的空心件，再除以 50 个内部层。显示单位为秒 / 层。</p>
+<div class="sc"><table><thead><tr><th id="wallChoice">墙数</th><th>网格</th><th>三角形</th><th>直线</th><th>希尔伯特</th><th>三角形居中</th><th>网格空心占比</th></tr></thead><tbody id="wallTable"></tbody></table></div>
+<p id="wallSummary" class="note" style="padding-top:8px"></p><details style="margin-top:10px"><summary>查看同一底面关闭短层冷却降速的离线对照</summary>
+<p class="note">只统计开关之差。正数表示开着降速更慢。25% 下三角形与网格的估时差另列。该实验用于核对计时来源，实际工艺保留冷却降速。</p>
+<div class="sc"><table><thead><tr><th>墙圈数</th><th>空心件差值</th><th>15% 网格差值</th><th>25% 三角形 − 网格 · 开</th><th>25% 三角形 − 网格 · 关</th></tr></thead><tbody id="coolingTable"></tbody></table></div>
+</details></section>
+<section><h2>大方块复核 · 160 × 160 × 40 mm</h2><p class="note">此表仅列复核切片的成本。大方块的顶面用于跨外形筛选，时间与质量未计入两梁成本目标。大空腔内的自适应走线随几何变化，承力能力需要另测。</p><div class="sc"><table id="entire"><thead><tr><th>参数</th><th>整盘时间</th><th>整盘用料</th><th>固定 6 墙的每层增量</th></tr></thead><tbody id="block"></tbody></table></div><small>增量以一底、零顶、190 个内部层的开口件减去空心件。横线表示未做该增量对照，增量不可直接加回整件。</small></section>
+<section><details><summary>筛选方法、假设和限制</summary>
+<p>以四档旧方案为参照。单向主分析只按长边比较，默认试打建议额外检查封顶和面内方向。启用四向时另比较中央区域内相对长轴 0°、±45°、90° 的走线量和厚度分布。外观试装档不要求承力，四向开关仅影响其他三档。试装以 2 墙 8% 自适应立方体的顶面支承距离 D99 加 0.15 mm 为上限，各档均保留这项要求。轻载增加 3 墙 15% 直线的轴向截面下限。一般承力和高载按 4 墙 30% 立方体与 6 墙 50% 立方体的轴向、抗弯指标分别设下限。门槛倍数乘在截面下限上，支承距离参照除以该倍数后再加容差。</p>
+<p>A 与 W 由 G-code 指令挤出量、角度和厚度位置计算。取中央 120 mm 内 12 个箱的最小值。三种走线取向权重下均须满足。它们无法反映实际熔合、裂纹、孔边应力、冲击和疲劳。不能将本页的任何数值用作额定载荷。</p>
+<p>对可行集，分别求各试件最快时间与最少耗材。每项超额为候选值除以最小值再减一。默认得分为最大超额，越小越好。切换偏好时，对时间、质量超额先分别取平均，再按所选比例加权。表格显示当前试件，筛选仍按左上角选择。</p>
+<p>22 种稀疏图案均在 2 到 8 墙、5% 到 75% 每隔 5 个百分点并追加 8% 测试，100% 仅测试直线。这是离散范围内的选择，未证明全局最优。</p><p>补点区间为 2 墙 1–9%、3 墙 11–19%、4 墙 26–34%、6 墙 46–54%，每隔一个百分点。最终建议额外核对小方块、平板和大方块上的顶面。可选的封顶限制检查第一层封顶路径，采样间隔至多 0.10 mm。距下层路径中心大于 0.45 mm 即记作无支承。最长连续段不超过试装参照加 0.2 mm，独立于上方门槛比例。它忽略挤出宽度、温度和冷却变化，不提供允许桥长。</p></details></section>
+<footer>A1 · PETG Basic · 0.4 mm 喷嘴 · 0.20 mm 层高 · 顶底各 5 层 · 内部实心直线 · 未在该设备实物验证　<a href="https://github.com/Icather/petg-infill-study">方法、数据与脚本</a></footer></main>
+<script>
+const data=__PAYLOAD__, $=id=>document.getElementById(id), cn=data.labels;
+let tier=2;
+const names=['外观试装','轻载','一般承力','高载'], tag=x=>x.w+' 圈 · '+x.d+'% '+cn[x.p], refs=data.refs.map(k=>data.rows.find(x=>x.key==k)),fmt=s=>Math.floor(s/3600)+' 时 '+Math.floor(s/60%60)+' 分 '+s%60+' 秒';
+for(let i=0;i<4;i++){let b=document.createElement('button');b.innerHTML='<b>'+names[i]+'</b><span>'+tag(data.rows.find(r=>r.key==data.final[i].winner))+'</span>';b.onclick=()=>{tier=i;show()};$('tabs').appendChild(b)}
+$('block').innerHTML=data.blocks.sort((a,b)=>a.t-b.t).map(x=>'<tr><td>'+tag(x)+'</td><td>'+fmt(x.t)+'</td><td>'+x.g.toFixed(2)+' g</td><td>'+(x.delta?x.delta.toFixed(1)+' 秒':'—')+'</td></tr>').join('');
+function show(){
+ const f=data.final[tier],chosen=data.rows.find(r=>r.key==f.winner);
+ $('finalCard').innerHTML='<b>优先试打　'+names[tier]+' · '+tag(chosen)+'</b><p>12 mm 梁　'+fmt(+f.beam_seconds)+' / '+(+f.beam_grams).toFixed(2)+' g　　6 mm 梁　'+fmt(+f.thin_seconds)+' / '+(+f.thin_grams).toFixed(2)+' g</p><p>160 mm 方块　'+fmt(+f.block_seconds)+' / '+(+f.block_grams).toFixed(2)+' g</p><small>仅切片估算。对两种梁检查支承及分档截面要求，另对 3 种尺寸检查顶面。实际外观与承力需试验。</small>';
+ const explain={baseline:'原门槛',exclude_reference:'禁用本档参照',exclude_winner:'禁用首选','structure_0.95':'放宽承力指标 5%','structure_1.05':'收紧承力指标 5%'};
+ const byKey=k=>tag(data.rows.find(y=>y.key==k));
+ $('stress').innerHTML=data.stress.filter(x=>x.level===f.level).map(x=>'<tr class="'+(x.scenario==='baseline'?'best':'')+'"><td>'+explain[x.scenario]+'</td><td>'+byKey(x.winner)+'</td><td>'+fmt(+x.beam_seconds)+' / '+(+x.beam_grams).toFixed(2)+' g</td><td>'+fmt(+x.thin_seconds)+' / '+(+x.thin_grams).toFixed(2)+' g</td></tr>').join('');
+ const near=data.near.filter(x=>x.level===f.level&&+x.passed);
+ $('ties').textContent='通过几何筛选且四项代价都不超过首选 102% 的设置有 '+near.length+' 项，包含首选。'+near.map(x=>byKey(x.setting)).join('、')+'。这只是读数接近的范围，未实测打印误差。';
+ const pool=$('fine').checked?data.rows:data.rows.filter(r=>r.base);
+ const geom=$('shape').value,weight=$('cost').value,scale=+$('scale').value,shapes=geom=='both'?['beam','thin']:[geom],ref=refs[tier];
+ [...$('tabs').children].forEach((b,i)=>b.setAttribute('aria-pressed',String(i==tier)));
+ if(geom!='both')$('plane').value=geom;$('plane').disabled=geom!='both';
+ const p=$('plane').value;
+ const extra=r=>!$('special').checked||!['lightning','supportcubic'].includes(r.p);
+ const gap=(r,s)=>!$('roof').checked||r[s][9]<=refs[0][s][9]+.2;
+ let rows=pool.filter(r=>extra(r)&&shapes.every(s=>gap(r,s)&&(!$('multi').checked||!tier||r[s][9+tier]>=scale-1e-10)&&r[s][2]<=refs[0][s][2]/scale+.15&&r[s].slice(3,tier==0?3:tier==1?6:9).every((v,i)=>v>=ref[s][3+i]*scale-1e-8)));
+ if(!rows.length){
+   $('pick').textContent='当前条件下没有候选，建议查看原参照。';
+   $('why').textContent='已检查所选候选集和几何。';
+   for(let id of ['best','detail','metrics','plot','focusNote'])$(id).innerHTML='';
+   return;
+ }
+ const cost=x=>shapes.flatMap(s=>x[s].slice(0,2)),low=cost(rows[0]).map((v,i)=>Math.min(...rows.map(x=>cost(x)[i])));
+ rows.forEach(r=>{let e=cost(r).map((v,i)=>v/low[i]-1);r.score=weight=='balance'?Math.max(...e):e.reduce((a,v,i)=>a+v*(i%2==0?+weight:1-weight),0)/shapes.length;r.avg=e.reduce((a,v)=>a+v,0)/e.length});
+ rows.sort((a,b)=>a.score-b.score||a.avg-b.avg||a.w-b.w||a.d-b.d||(a.p<b.p?-1:a.p>b.p?1:0));
+ const pick=rows[0],xy=pick[p],ok=new Set(rows);
+ $('pick').textContent=names[tier]+' · '+tag(pick);
+ $('why').textContent='参照为 '+tag(ref)+'。'+['只比较顶层支承距离。','兼顾顶层支承与轴向截面。','兼顾顶层支承、轴向和抗弯截面。','按较高的轴向和抗弯参照筛选，实际承载须试验。'][tier];
+ const warning=['试装要看顶面是否封好，最长无支承段只是走线几何指标。','轻载只约束轴向截面，薄壁内部空间可能被外墙占满。','一般承力档要检查小截面、孔位与受力方向。接近的成本差距可能随截面分箱改变。','高载档不能替代已有实心校核。压溃、层间和循环载荷必须单独验证。'][tier];
+ const check=data.checked[pick.key], remark=check===0?' 此设置在额外外形中有未通过的顶面指标。':check===1?' 此设置通过三种额外外形的默认顶面筛选。':' 此设置没有三种额外外形的完整顶面结果。';
+ $('focusNote').textContent=warning+remark+((xy[9]>refs[0][p][9]+.2)?' 当前图示试件的最长无支承段已超过附加条件。':'');
+ $('metrics').innerHTML=[['可行组合',rows.length],['估时（分）',(xy[0]/60).toFixed(1)],['用料（克）',xy[1].toFixed(2)]].map(pair=>'<div><small>'+pair[0]+'</small><strong>'+pair[1]+'</strong></div>').join('');
+ $('best').innerHTML=rows.slice(0,6).map(r=>'<tr class="'+(r==pick?'best':'')+'"><td>'+r.w+' / '+r.d+'% '+cn[r.p]+'</td><td>'+(r[p][0]/60).toFixed(1)+'</td><td>'+r[p][1].toFixed(2)+'</td><td>'+(100*r.score).toFixed(2)+'%</td></tr>').join('');
+ $('detail').textContent='当前试件的 D99 为 '+xy[2].toFixed(2)+' mm，最长无支承段约 '+xy[9].toFixed(1)+' mm。在中间取向假设下，A 为 '+xy[4].toFixed(1)+' mm²，W 为 '+xy[7].toFixed(1)+' mm³。仅为几何指标。';
+ const all=pool, xmax=Math.ceil(Math.max(...all.map(x=>x[p][0]))/600)*10, ymax=Math.ceil(Math.max(...all.map(x=>x[p][1]))/5)*5;
+ let html='<svg viewBox="0 0 530 306" aria-label="横坐标为估时，纵坐标为用料"><g font-size="12" fill="#60788a"><text x="8" y="15">克</text>';
+ for(let i=0;i<6;i++){let x=45+i*91,y=258-i*46;html+='<path d="M45 '+y+'H500 M'+x+' 28V258" stroke="#d8e3ea"/><text x="'+x+'" y="277" text-anchor="middle">'+(i*xmax/5)+'</text><text x="39" y="'+(y+4)+'" text-anchor="end">'+(i*ymax/5)+'</text>'}
+ html+='<text x="476" y="297">分钟</text></g>';
+ for(let r of [...all.filter(v=>!ok.has(v)),...rows,pick])html+='<circle cx="'+(45+r[p][0]/60/xmax*455)+'" cy="'+(258-r[p][1]/ymax*230)+'" r="'+(r===pick?6:2.4)+'" fill="'+(r===pick?'#d37912':ok.has(r)?'#008469':'#aab9c4')+'" opacity="'+(r===pick?1:.68)+'" stroke="'+(r==pick?'#632e00':'none')+'"><title>'+tag(r)+' · '+fmt(r[p][0])+' · '+r[p][1]+' g</title></circle>';
+ $('plot').innerHTML=html+'</svg>';
+}
+['shape','cost','scale','plane','roof','special','multi','fine'].forEach(k=>$(k).onchange=show);
+$('reset').onclick=()=>{for(let k of ['shape','cost','scale','plane'])$(k).selectedIndex=0;$('multi').checked=$('roof').checked=true;$('special').checked=$('fine').checked=false;show()};
+function compare(){
+ const edge=+$('edge').value,d=+$('pct').value;
+ const pairs=data.wall_pairs.filter(x=>x.shape==='short'+edge && +x.density===d);
+ $('wallChoice').textContent=edge+' mm · '+d+'%';
+ $('wallTable').innerHTML=pairs.map(x=>{
+   const pct=data.walls.find(y=>y.shape===x.shape&&y.walls===x.walls&&y.density===x.density&&y.pattern==='grid').hollow_pct;
+   return '<tr class="'+(+x.walls===6?'best':'')+'"><td>'+x.walls+' 圈</td>'+['grid','triangles','zig-zag','hilbertcurve'].map(p=>'<td>'+(+x[p+'_s_layer']).toFixed(2)+'</td>').join('')+'<td>'+(+x.triangles_between?'是':'否')+'</td><td>'+(+pct).toFixed(1)+'%</td></tr>'
+ }).join('');
+ $('wallSummary').textContent='在此尺寸和密度下，三角形在 '+pairs.filter(x=>+x.triangles_between).length+' / 4 种墙数时估时严格居中，直线为 '+pairs.filter(x=>+x['zig-zag_between']).length+' / 4。绿色行对应上面 22 种图案的 6 圈墙条件。';
+ $('coolingTable').innerHTML=pairs.map(x=>{
+   const c=(p,v,field)=>+data.cooling.find(y=>y.shape===x.shape&&y.walls===x.walls&&y.pattern===p&&+y.density===v)[field];
+   const delta=field=>c('triangles',25,field)-c('grid',25,field);
+   return '<tr><td>'+x.walls+' 圈</td>'+[c('grid',0,'on_minus_off_s'),c('grid',15,'on_minus_off_s'),delta('on_s'),delta('off_s')].map(v=>'<td>'+v+' 秒</td>').join('')+'</tr>'
+ }).join('');
+ const rows=data.layers.filter(r=>r.size==edge&&r.d==d).sort((a,b)=>a.delta-b.delta);
+ const bounds=['grid','hilbertcurve'].map(k=>rows.find(r=>r.p==k).delta).sort((a,b)=>a-b);
+ const role=r=>['grid','hilbertcurve'].includes(r.p)?'edge':r.delta>bounds[0]&&r.delta<bounds[1]?'mid':'other';
+ const mid=rows.filter(r=>role(r)=='mid'), limit=Math.max(...rows.map(r=>r.delta));
+ $('match').textContent=mid.length+' 种图案的时间严格居中。'+mid.map(r=>cn[r.p]).join('、')+'。';
+ $('evidence').textContent=d==25?'独立实物证据　Lopes 等人用 1.2 mm 喷嘴和 25% 填充做的 PET-G 三点弯曲试验中，直线、三角形两个方向的破坏力及其面板估时均在两端之间。本机另算时间，不能直接沿用破坏力。':'本档只有切片时间对照。文献中的 25% 弯曲结果不能外推到这个密度。';
+ $('ordered').innerHTML=rows.filter(r=>$('filter').value=='all'||role(r)!='other').map(r=>'<tr class="'+role(r)+'"><td>'+cn[r.p]+'</td><td><i class="bar" style="width:'+100*r.delta/limit+'%"></i></td><td>'+r.delta.toFixed(2)+'</td><td>'+r.g.toFixed(2)+'</td><td>'+r.pct.toFixed(1)+'%</td><td>'+({edge:'参照',mid:'居中',other:r.delta<=bounds[0]?'较快':'较慢'})[role(r)]+'</td></tr>').join('');
+}
+['edge','pct','filter'].forEach(k=>$(k).onchange=compare);show();compare();
+</script></html>

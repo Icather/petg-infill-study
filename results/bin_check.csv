@@ -1,0 +1,17 @@
+bin_mm,level,winner,feasible
+20,fit,2w-08-lightning,2417
+20,light,3w-15-zig-zag,2046
+20,general,2w-35-concentric,1017
+20,high,2w-60-concentric,244
+30,fit,2w-08-lightning,2417
+30,light,3w-15-zig-zag,2051
+30,general,2w-35-concentric,1018
+30,high,2w-60-concentric,240
+60,fit,2w-08-lightning,2417
+60,light,3w-15-zig-zag,2064
+60,general,2w-35-concentric,1033
+60,high,2w-60-concentric,246
+120,fit,2w-08-lightning,2417
+120,light,3w-15-zig-zag,2067
+120,general,2w-35-concentric,1033
+120,high,2w-60-concentric,247

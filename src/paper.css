@@ -1,0 +1,66 @@
+@page {size:A4;margin:0}
+:root{--ink:#153446;--muted:#496475;--navy:#103b4c;--green:#007b69;--line:#d5e2e5;--blue:#2e627b;--ochre:#b46513}
+*{box-sizing:border-box}
+body{margin:0;font:10.45pt/1.67 'Microsoft YaHei','Noto Sans CJK SC',sans-serif;color:var(--ink);font-variant-numeric:tabular-nums;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+article{margin:0;width:210mm;height:296.6mm;position:relative;padding:14mm 16mm 16mm;break-after:page;overflow:hidden}
+article:last-of-type{break-after:auto}
+header,footer{font-size:8.3pt;font-weight:500;display:flex;align-items:center;justify-content:space-between;letter-spacing:.38pt;color:#476474}
+header{border-top:3px solid var(--green);padding-top:3mm;margin-bottom:7mm}
+header b{color:var(--green);letter-spacing:1.1pt;font-weight:700}
+footer{position:absolute;bottom:10mm;left:16mm;right:16mm;padding-top:2.2mm;border-top:1px solid var(--line)}
+h1,h2,h3,p,figure{margin:0}h1,h2,h3,b,strong{font-weight:700}
+h1{font-size:27pt;line-height:1.42;letter-spacing:.9pt}
+h2{font-size:20pt;line-height:1.43;margin:1mm 0 2.8mm;letter-spacing:.6pt}
+h3{font-size:12.6pt;line-height:1.5;margin:4.8mm 0 1.3mm}
+p{margin:1.6mm 0 2.4mm;text-align:justify;overflow-wrap:anywhere}
+p:last-child{margin-bottom:0}
+a{color:#006957;text-decoration:none;border-bottom:1px solid #97c4bb}
+.k{font-size:8.8pt;letter-spacing:1pt;color:var(--green);font-weight:700}
+.lead{font-size:11.4pt;line-height:1.72;color:var(--blue);margin:1.5mm 0 4.5mm}
+.hero{background:var(--navy);padding:7.5mm;color:white;margin:2mm 0 5mm;border-radius:3mm}
+.hero p{font-size:11pt;color:#d6efee;max-width:148mm;line-height:1.65;margin-top:3mm}
+.hero .k{color:#84e1c9;margin-bottom:2mm}
+.statline{display:flex;gap:3mm;margin:3mm 0 4mm}
+.statline>div{flex:1;border-top:2px solid #7db5aa;background:#f0f6f6;padding:3.2mm 3.3mm 3.4mm;border-radius:0 0 2mm 2mm}
+.statline b{display:block;color:#006e5b;font-size:16pt;line-height:1.5}
+.statline span{font-size:9pt;color:#37586b}
+.note,.warn,.eq,.hint{padding:3.5mm 4mm;border-radius:1mm;line-height:1.64;margin:3.2mm 0;font-size:10.1pt}
+.note{background:#ecf6f3;border-left:3px solid var(--green)}.warn{background:#fff5e6;border-left:3px solid #c4771d}
+.hint{background:#eff4f7;border-left:3px solid var(--blue)}
+.eq{background:#f1f5f7;font-family:'Cambria Math','Microsoft YaHei',serif;font-size:11pt;line-height:1.73;padding:2.8mm 4mm}
+.sm,.caption,figcaption{color:var(--muted);font-size:9pt;line-height:1.58}
+.caption,figcaption{margin:1.7mm 0 3.4mm}
+table{width:100%;border-collapse:collapse;line-height:1.56;font-size:9.65pt;text-align:right;margin-top:1.5mm}
+th{color:white;background:var(--navy);font-weight:500}
+td,th{padding:1.6mm 1.65mm;vertical-align:middle}
+td{border-bottom:1px solid #d7e1e4}
+td:first-child,th:first-child{text-align:left}
+tr:nth-child(even) td{background:#f4f7f8}
+tr.accent td{background:#e6f5ef;color:#006550;font-weight:700}
+tr.ref td{background:#fff5e5;color:#864b0d}
+.tight td,.tight th{padding:1.15mm 1.35mm;font-size:9.2pt}
+.tiny td,.tiny th{padding:.82mm 1.22mm;font-size:8.6pt}
+.left td,.left th{text-align:left}
+.left td:first-child{white-space:nowrap;font-weight:500}
+.mark{color:var(--green);font-weight:700}.muted{color:var(--muted)}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:3.7mm}
+.grid>div{min-width:0}
+.grid h3{margin-top:2.6mm}
+.grid p{font-size:9.6pt}
+svg{width:100%;display:block;font-family:'Microsoft YaHei',sans-serif}
+figure{margin-top:3mm}
+ol{padding-left:6mm;margin:1mm 0 2mm}li{padding-left:.5mm;margin:1.7mm 0 2.3mm}
+.references p{font-size:9.4pt;line-height:1.55;text-align:left;margin:1.9mm 0}
+.references b{color:#00715c}
+.meta{font-size:8.8pt;color:var(--muted);padding-top:2mm}
+code{font:9.2pt Consolas,'Microsoft YaHei',monospace}
+@media screen{body{background:#d6e3e7}article{background:#fff;margin:8mm auto}}
+
+article:nth-of-type(2) .tight td,article:nth-of-type(2) .tight th,
+article:nth-of-type(5) .tight td,article:nth-of-type(5) .tight th {padding-top:.8mm;padding-bottom:.8mm}
+article:nth-of-type(2) header,article:nth-of-type(5) header {margin-bottom:5mm}
+article:nth-of-type(5) svg {width:94%;margin:0 auto}
+article:nth-of-type(1) header {margin-bottom:4.5mm}
+article:nth-of-type(4) .caption,article:nth-of-type(8) .caption {margin-bottom:2.6mm}
+
+.eq sub{font-size:.72em;line-height:0}

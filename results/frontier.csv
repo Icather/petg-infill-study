@@ -1,0 +1,6 @@
+level,setting,score,beam_seconds,beam_grams,thin_seconds,thin_grams
+fit,2w-04-crosszag,0.00255102,2279.0,15.27,1783.0,11.79
+fit,2w-05-3dhoneycomb,0.039491,2369.0,15.37,1814.0,11.76
+light,3w-15-zig-zag,0.0,2811.0,21.28,1997.0,14.19
+general,4w-30-cubic,0.0,3513.0,28.04,2277.0,16.87
+high,6w-50-cubic,0.0,4405.0,37.28,2638.0,20.56

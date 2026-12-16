@@ -1,0 +1,13 @@
+id,endpoint,printer_code,material_lot,conditioning,plate_id,date_local,operator_code,measured_s,measured_g,width_mm,thickness_mm,surface_loss_mm,interface_error_mm,service_load_N,deflection_mm,first_damage_N,peak_N,failure_mode,print_status,exclusion_reason,notes
+M010,三点弯曲与工时,,,,,,,,,,,,,,,,,,,,
+M011,三点弯曲与工时,,,,,,,,,,,,,,,,,,,,
+M007,三点弯曲与工时,,,,,,,,,,,,,,,,,,,,
+M003,三点弯曲与工时,,,,,,,,,,,,,,,,,,,,
+M009,三点弯曲与工时,,,,,,,,,,,,,,,,,,,,
+M005,三点弯曲与工时,,,,,,,,,,,,,,,,,,,,
+M004,三点弯曲与工时,,,,,,,,,,,,,,,,,,,,
+M008,三点弯曲与工时,,,,,,,,,,,,,,,,,,,,
+M012,三点弯曲与工时,,,,,,,,,,,,,,,,,,,,
+M002,三点弯曲与工时,,,,,,,,,,,,,,,,,,,,
+M001,三点弯曲与工时,,,,,,,,,,,,,,,,,,,,
+M006,三点弯曲与工时,,,,,,,,,,,,,,,,,,,,
