@@ -1,0 +1,2 @@
+density_pct,layer_mm,pattern,walls,temperature_C,strength_MPa,seconds,MUE_mm3_g,pred_MPa,pred_s,pred_MUE
+52,0.25,Grid,5,250,38.81,291,915,39.01,277,900.4

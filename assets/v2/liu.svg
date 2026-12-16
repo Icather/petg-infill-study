@@ -1,0 +1,137 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1420 840" width="1420" height="840" role="img">
+<title>PETG 试样的拉伸强度与切片估时</title><desc></desc>
+<style>text{font-family:"Microsoft YaHei","Noto Sans CJK SC","PingFang SC",Arial,sans-serif;font-variant-numeric:tabular-nums}</style>
+<rect x="0" y="0" width="1420" height="840" rx="0" fill="#FFFFFF" stroke="none"/>
+<rect x="30" y="23" width="38" height="5" rx="0" fill="#007B72" stroke="none"/>
+<text x="80" y="31" fill="#007B72" text-anchor="start" font-size="15" font-weight="700" >07   /   PUBLISHED EXPERIMENT</text>
+<text x="30" y="78" fill="#162E3E" text-anchor="start" font-size="33" font-weight="700" >同为 32.34 MPa，两组估时相差 401 秒</text>
+<text x="30" y="111" fill="#526B77" text-anchor="start" font-size="18" font-weight="400" >Liu 等，2026 · 拓竹 PETG / X1 Carbon · 16 组正交设计 · 各 3 件实测拉伸取均值 · 时间来自切片，未计启动等辅助时间</text>
+<circle cx="94.00" cy="159.00" r="6" fill="#2564A4" stroke="none" stroke-width="1" opacity="1"/>
+<text x="107" y="165" fill="#162E3E" text-anchor="start" font-size="17" font-weight="600" >Grid</text>
+<circle cx="266.00" cy="159.00" r="6" fill="#BB4D17" stroke="none" stroke-width="1" opacity="1"/>
+<text x="279" y="165" fill="#162E3E" text-anchor="start" font-size="17" font-weight="600" >Honeycomb</text>
+<circle cx="438.00" cy="159.00" r="6" fill="#007B72" stroke="none" stroke-width="1" opacity="1"/>
+<text x="451" y="165" fill="#162E3E" text-anchor="start" font-size="17" font-weight="600" >Spiral</text>
+<circle cx="610.00" cy="159.00" r="6" fill="#7549A6" stroke="none" stroke-width="1" opacity="1"/>
+<text x="623" y="165" fill="#162E3E" text-anchor="start" font-size="17" font-weight="600" >Lines</text>
+<text x="933" y="166" fill="#526B77" text-anchor="end" font-size="15" font-weight="500" >圈内数字为原表组号</text>
+<line x1="141.23" y1="233.00" x2="141.23" y2="664.00" stroke="#D7E2E5" stroke-width="1"/>
+<text x="141.227" y="690" fill="#526B77" text-anchor="middle" font-size="16" font-weight="400" >300</text>
+<line x1="294.63" y1="233.00" x2="294.63" y2="664.00" stroke="#D7E2E5" stroke-width="1"/>
+<text x="294.634" y="690" fill="#526B77" text-anchor="middle" font-size="16" font-weight="400" >400</text>
+<line x1="448.04" y1="233.00" x2="448.04" y2="664.00" stroke="#D7E2E5" stroke-width="1"/>
+<text x="448.041" y="690" fill="#526B77" text-anchor="middle" font-size="16" font-weight="400" >500</text>
+<line x1="601.45" y1="233.00" x2="601.45" y2="664.00" stroke="#D7E2E5" stroke-width="1"/>
+<text x="601.448" y="690" fill="#526B77" text-anchor="middle" font-size="16" font-weight="400" >600</text>
+<line x1="754.85" y1="233.00" x2="754.85" y2="664.00" stroke="#D7E2E5" stroke-width="1"/>
+<text x="754.855" y="690" fill="#526B77" text-anchor="middle" font-size="16" font-weight="400" >700</text>
+<line x1="908.26" y1="233.00" x2="908.26" y2="664.00" stroke="#D7E2E5" stroke-width="1"/>
+<text x="908.262" y="690" fill="#526B77" text-anchor="middle" font-size="16" font-weight="400" >800</text>
+<line x1="86.00" y1="642.45" x2="919.00" y2="642.45" stroke="#D7E2E5" stroke-width="1"/>
+<text x="73" y="647.95" fill="#526B77" text-anchor="end" font-size="16" font-weight="400" >22</text>
+<line x1="86.00" y1="599.35" x2="919.00" y2="599.35" stroke="#D7E2E5" stroke-width="1"/>
+<text x="73" y="604.85" fill="#526B77" text-anchor="end" font-size="16" font-weight="400" >24</text>
+<line x1="86.00" y1="556.25" x2="919.00" y2="556.25" stroke="#D7E2E5" stroke-width="1"/>
+<text x="73" y="561.75" fill="#526B77" text-anchor="end" font-size="16" font-weight="400" >26</text>
+<line x1="86.00" y1="513.15" x2="919.00" y2="513.15" stroke="#D7E2E5" stroke-width="1"/>
+<text x="73" y="518.65" fill="#526B77" text-anchor="end" font-size="16" font-weight="400" >28</text>
+<line x1="86.00" y1="470.05" x2="919.00" y2="470.05" stroke="#D7E2E5" stroke-width="1"/>
+<text x="73" y="475.55" fill="#526B77" text-anchor="end" font-size="16" font-weight="400" >30</text>
+<line x1="86.00" y1="426.95" x2="919.00" y2="426.95" stroke="#D7E2E5" stroke-width="1"/>
+<text x="73" y="432.45" fill="#526B77" text-anchor="end" font-size="16" font-weight="400" >32</text>
+<line x1="86.00" y1="383.85" x2="919.00" y2="383.85" stroke="#D7E2E5" stroke-width="1"/>
+<text x="73" y="389.35" fill="#526B77" text-anchor="end" font-size="16" font-weight="400" >34</text>
+<line x1="86.00" y1="340.75" x2="919.00" y2="340.75" stroke="#D7E2E5" stroke-width="1"/>
+<text x="73" y="346.25" fill="#526B77" text-anchor="end" font-size="16" font-weight="400" >36</text>
+<line x1="86.00" y1="297.65" x2="919.00" y2="297.65" stroke="#D7E2E5" stroke-width="1"/>
+<text x="73" y="303.15" fill="#526B77" text-anchor="end" font-size="16" font-weight="400" >38</text>
+<line x1="86.00" y1="254.55" x2="919.00" y2="254.55" stroke="#D7E2E5" stroke-width="1"/>
+<text x="73" y="260.05" fill="#526B77" text-anchor="end" font-size="16" font-weight="400" >40</text>
+<text x="84" y="209" fill="#526B77" text-anchor="start" font-size="17" font-weight="600" >拉伸强度均值（MPa）</text>
+<text x="502.5" y="721" fill="#526B77" text-anchor="middle" font-size="17" font-weight="600" >切片估时（秒）</text>
+<line x1="86.00" y1="664.00" x2="919.00" y2="664.00" stroke="#526B77" stroke-width="1"/>
+<line x1="86.00" y1="233.00" x2="86.00" y2="664.00" stroke="#526B77" stroke-width="1"/>
+<line x1="216.40" y1="419.62" x2="831.56" y2="419.62" stroke="#526B77" stroke-width="1.5" stroke-dasharray="6 5"/>
+<text x="480.256" y="406.623" fill="#162E3E" text-anchor="middle" font-size="15" font-weight="600" >32.34 MPa</text>
+<line x1="214.86" y1="627.15" x2="214.86" y2="605.15" stroke="#2564A4" stroke-width="1.2"/>
+<line x1="368.27" y1="483.63" x2="368.27" y2="461.63" stroke="#BB4D17" stroke-width="1.2"/>
+<line x1="222.53" y1="368.76" x2="222.53" y2="346.76" stroke="#007B72" stroke-width="1.2"/>
+<line x1="170.37" y1="269.85" x2="170.37" y2="291.85" stroke="#7549A6" stroke-width="1.2"/>
+<line x1="831.56" y1="419.62" x2="831.56" y2="397.62" stroke="#BB4D17" stroke-width="1.2"/>
+<line x1="345.26" y1="305.84" x2="345.26" y2="283.84" stroke="#2564A4" stroke-width="1.2"/>
+<line x1="228.67" y1="559.70" x2="228.67" y2="537.70" stroke="#7549A6" stroke-width="1.2"/>
+<line x1="216.40" y1="419.62" x2="216.40" y2="397.62" stroke="#007B72" stroke-width="1.2"/>
+<line x1="751.79" y1="366.18" x2="751.79" y2="344.18" stroke="#007B72" stroke-width="1.2"/>
+<line x1="429.63" y1="332.56" x2="429.63" y2="310.56" stroke="#7549A6" stroke-width="1.2"/>
+<line x1="274.69" y1="459.49" x2="274.69" y2="437.49" stroke="#2564A4" stroke-width="1.2"/>
+<line x1="389.75" y1="477.81" x2="389.75" y2="499.81" stroke="#BB4D17" stroke-width="1.2"/>
+<line x1="785.54" y1="380.62" x2="785.54" y2="358.62" stroke="#7549A6" stroke-width="1.2"/>
+<line x1="826.96" y1="423.93" x2="826.96" y2="445.93" stroke="#007B72" stroke-width="1.2"/>
+<line x1="481.79" y1="283.86" x2="481.79" y2="261.86" stroke="#BB4D17" stroke-width="1.2"/>
+<line x1="244.01" y1="351.52" x2="244.01" y2="373.52" stroke="#2564A4" stroke-width="1.2"/>
+<circle cx="214.86" cy="627.15" r="5" fill="#2564A4" stroke="#FFFFFF" stroke-width="1.2" opacity="1"/>
+<circle cx="368.27" cy="483.63" r="5" fill="#BB4D17" stroke="#FFFFFF" stroke-width="1.2" opacity="1"/>
+<circle cx="222.53" cy="368.76" r="5" fill="#007B72" stroke="#FFFFFF" stroke-width="1.2" opacity="1"/>
+<circle cx="170.37" cy="269.85" r="5" fill="#7549A6" stroke="#FFFFFF" stroke-width="1.2" opacity="1"/>
+<circle cx="831.56" cy="419.62" r="5" fill="#BB4D17" stroke="#FFFFFF" stroke-width="1.2" opacity="1"/>
+<circle cx="345.26" cy="305.84" r="5" fill="#2564A4" stroke="#FFFFFF" stroke-width="1.2" opacity="1"/>
+<circle cx="228.67" cy="559.70" r="5" fill="#7549A6" stroke="#FFFFFF" stroke-width="1.2" opacity="1"/>
+<circle cx="216.40" cy="419.62" r="5" fill="#007B72" stroke="#FFFFFF" stroke-width="1.2" opacity="1"/>
+<circle cx="751.79" cy="366.18" r="5" fill="#007B72" stroke="#FFFFFF" stroke-width="1.2" opacity="1"/>
+<circle cx="429.63" cy="332.56" r="5" fill="#7549A6" stroke="#FFFFFF" stroke-width="1.2" opacity="1"/>
+<circle cx="274.69" cy="459.49" r="5" fill="#2564A4" stroke="#FFFFFF" stroke-width="1.2" opacity="1"/>
+<circle cx="389.75" cy="477.81" r="5" fill="#BB4D17" stroke="#FFFFFF" stroke-width="1.2" opacity="1"/>
+<circle cx="785.54" cy="380.62" r="5" fill="#7549A6" stroke="#FFFFFF" stroke-width="1.2" opacity="1"/>
+<circle cx="826.96" cy="423.93" r="5" fill="#007B72" stroke="#FFFFFF" stroke-width="1.2" opacity="1"/>
+<circle cx="481.79" cy="283.86" r="5" fill="#BB4D17" stroke="#FFFFFF" stroke-width="1.2" opacity="1"/>
+<circle cx="244.01" cy="351.52" r="5" fill="#2564A4" stroke="#FFFFFF" stroke-width="1.2" opacity="1"/>
+<circle cx="214.86" cy="605.15" r="13" fill="#2564A4" stroke="#FFFFFF" stroke-width="1.1" opacity="1"/>
+<text x="214.862" y="609.649" fill="#FFFFFF" text-anchor="middle" font-size="13" font-weight="700" >01</text>
+<circle cx="368.27" cy="461.63" r="13" fill="#BB4D17" stroke="#FFFFFF" stroke-width="1.1" opacity="1"/>
+<text x="368.269" y="466.126" fill="#FFFFFF" text-anchor="middle" font-size="13" font-weight="700" >02</text>
+<circle cx="222.53" cy="346.76" r="13" fill="#007B72" stroke="#FFFFFF" stroke-width="1.1" opacity="1"/>
+<text x="222.532" y="351.265" fill="#FFFFFF" text-anchor="middle" font-size="13" font-weight="700" >03</text>
+<circle cx="170.37" cy="291.85" r="13" fill="#7549A6" stroke="#FFFFFF" stroke-width="1.1" opacity="1"/>
+<text x="170.374" y="296.351" fill="#FFFFFF" text-anchor="middle" font-size="13" font-weight="700" >04</text>
+<circle cx="831.56" cy="397.62" r="13" fill="#BB4D17" stroke="#FFFFFF" stroke-width="1.1" opacity="1"/>
+<text x="831.558" y="402.123" fill="#FFFFFF" text-anchor="middle" font-size="13" font-weight="700" >05</text>
+<circle cx="345.26" cy="283.84" r="13" fill="#2564A4" stroke="#FFFFFF" stroke-width="1.1" opacity="1"/>
+<text x="345.258" y="288.339" fill="#FFFFFF" text-anchor="middle" font-size="13" font-weight="700" >06</text>
+<circle cx="228.67" cy="537.70" r="13" fill="#7549A6" stroke="#FFFFFF" stroke-width="1.1" opacity="1"/>
+<text x="228.669" y="542.198" fill="#FFFFFF" text-anchor="middle" font-size="13" font-weight="700" >07</text>
+<circle cx="216.40" cy="397.62" r="13" fill="#007B72" stroke="#FFFFFF" stroke-width="1.1" opacity="1"/>
+<text x="216.396" y="402.123" fill="#FFFFFF" text-anchor="middle" font-size="13" font-weight="700" >08</text>
+<circle cx="751.79" cy="344.18" r="13" fill="#007B72" stroke="#FFFFFF" stroke-width="1.1" opacity="1"/>
+<text x="751.786" y="348.679" fill="#FFFFFF" text-anchor="middle" font-size="13" font-weight="700" >09</text>
+<circle cx="429.63" cy="310.56" r="13" fill="#7549A6" stroke="#FFFFFF" stroke-width="1.1" opacity="1"/>
+<text x="429.632" y="315.061" fill="#FFFFFF" text-anchor="middle" font-size="13" font-weight="700" >10</text>
+<circle cx="274.69" cy="437.49" r="13" fill="#2564A4" stroke="#FFFFFF" stroke-width="1.1" opacity="1"/>
+<text x="274.691" y="441.99" fill="#FFFFFF" text-anchor="middle" font-size="13" font-weight="700" >11</text>
+<circle cx="389.75" cy="499.81" r="13" fill="#BB4D17" stroke="#FFFFFF" stroke-width="1.1" opacity="1"/>
+<text x="389.746" y="504.308" fill="#FFFFFF" text-anchor="middle" font-size="13" font-weight="700" >12</text>
+<circle cx="785.54" cy="358.62" r="13" fill="#7549A6" stroke="#FFFFFF" stroke-width="1.1" opacity="1"/>
+<text x="785.536" y="363.118" fill="#FFFFFF" text-anchor="middle" font-size="13" font-weight="700" >13</text>
+<circle cx="826.96" cy="445.93" r="13" fill="#007B72" stroke="#FFFFFF" stroke-width="1.1" opacity="1"/>
+<text x="826.956" y="450.433" fill="#FFFFFF" text-anchor="middle" font-size="13" font-weight="700" >14</text>
+<circle cx="481.79" cy="261.86" r="13" fill="#BB4D17" stroke="#FFFFFF" stroke-width="1.1" opacity="1"/>
+<text x="481.79" y="266.358" fill="#FFFFFF" text-anchor="middle" font-size="13" font-weight="700" >15</text>
+<circle cx="244.01" cy="373.52" r="13" fill="#2564A4" stroke="#FFFFFF" stroke-width="1.1" opacity="1"/>
+<text x="244.009" y="378.025" fill="#FFFFFF" text-anchor="middle" font-size="13" font-weight="700" >16</text>
+<rect x="962" y="151" width="422" height="566" rx="12" fill="#F2F7F7" stroke="none"/>
+<text x="989" y="196" fill="#162E3E" text-anchor="start" font-size="23" font-weight="700" >表列均值相同的两组</text>
+<text x="989" y="243" fill="#BB4D17" text-anchor="start" font-size="21" font-weight="700" >05  /  Honeycomb  40%</text>
+<text x="989" y="278" fill="#162E3E" text-anchor="start" font-size="17" font-weight="500" >4 圈墙 · 层高 0.10 mm · 260 °C</text>
+<text x="989" y="310" fill="#162E3E" text-anchor="start" font-size="17" font-weight="500" >750 秒 · 体积质量比 960.9 mm³/g</text>
+<text x="989" y="382" fill="#007B72" text-anchor="start" font-size="21" font-weight="700" >08  /  Spiral  40%</text>
+<text x="989" y="417" fill="#162E3E" text-anchor="start" font-size="17" font-weight="500" >3 圈墙 · 层高 0.25 mm · 230 °C</text>
+<text x="989" y="449" fill="#162E3E" text-anchor="start" font-size="17" font-weight="500" >349 秒 · 体积质量比 1018.8 mm³/g</text>
+<line x1="990.00" y1="491.00" x2="1358.00" y2="491.00" stroke="#D7E2E5" stroke-width="1"/>
+<text x="989" y="534" fill="#162E3E" text-anchor="start" font-size="17" font-weight="600" >第 8 组估时少 53.5%。同一标称体积下，</text>
+<text x="989" y="567" fill="#162E3E" text-anchor="start" font-size="17" font-weight="600" >按体积质量比反算，用料少约 5.7%。</text>
+<text x="989" y="600" fill="#526B77" text-anchor="start" font-size="17" font-weight="400" >四项工艺参数一起改变，无法单独比较</text>
+<text x="989" y="633" fill="#526B77" text-anchor="start" font-size="17" font-weight="400" >图案的贡献。原文没有逐件值或标准差，</text>
+<text x="989" y="666" fill="#526B77" text-anchor="start" font-size="17" font-weight="400" >不能由均值相同推断统计等效。</text>
+<line x1="30.00" y1="784.00" x2="1390.00" y2="784.00" stroke="#D7E2E5" stroke-width="1"/>
+<text x="30" y="816" fill="#526B77" text-anchor="start" font-size="15" font-weight="400" >Liu 等，表 1–2 二次计算 · DOI 10.53941/jimme.2026.100006 · CC BY 4.0 · 该图的 Spiral 和 Lines 不直接映射到本研究的图案代码。</text>
+<text x="1390" y="816" fill="#162E3E" text-anchor="end" font-size="15" font-weight="700" >PETG    /    v2.0.0</text>
+</svg>

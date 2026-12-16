@@ -9,6 +9,7 @@ import numpy as np
 from all_patterns import LABELS
 from build import read
 from figures_v2 import measured
+from liu import plot as liu
 from study import (
     CONTROL,
     NAMES,
@@ -141,6 +142,7 @@ def main():
     assert "</script" not in payload
     target = a.preview / "preview.html" if early else ROOT / "docs/strength.html"
     text = template.replace("@@BUNDLE@@", payload).replace("@@OBSERVED@@", measured())
+    text = text.replace("@@LIU@@", liu())
     assert "@@" not in text
     target.write_text(text, encoding="utf8", newline="\n")
     print(

@@ -87,9 +87,11 @@ class Svg:
         return "\n".join([*self.lines, "</svg>"]) + "\n"
 
 
-def curve_grid(st, j=0, wall=6, alternative=None, early=False):
+def curve_grid(st, j=0, wall=6, alternative=None, early=False, op=None):
     width, height = 1472, 1590
     title = f"22 种图案的密度与模拟承载 · {SIZES[j]} mm 厚梁"
+    if op is not None:
+        title = f"22 种图案的主拉应力承载指标 · {SIZES[j]} mm 厚梁"
     q = Svg(width, height, title)
     scope = (
         "首轮离散密度 · 未补齐整数点"
@@ -97,15 +99,26 @@ def curve_grid(st, j=0, wall=6, alternative=None, early=False):
         else "1%–99% 每 1 个百分点 · 100% 仅含软件接受的 6 种图案"
     )
     q.header("01   /   DENSITY RESPONSE", title, f"A1  ·  PETG Basic  ·  {wall} 圈墙  ·  {scope}")
-    for i, (color, name) in enumerate(
+    labels = (
         ((TEAL, "沿 X 拉伸"), (NAVY, "绕 Y 弯曲"), (RUST, "Locked Zag 专用密度同步改变时的拉伸"))
-    ):
-        if i == 2 and alternative is None:
+        if op is None
+        else ((TEAL, "沿 X 拉伸"), (NAVY, "顶面受拉"), (RUST, "底面受拉（虚线）"))
+    )
+    for i, (color, name) in enumerate(labels):
+        if i == 2 and alternative is None and op is None:
             continue
         x = 31 + i * 178
-        q.line(x, 149, x + 30, 149, color, 3)
+        q.line(x, 149, x + 30, 149, color, 3, "6 3" if op is not None and i == 2 else None)
         q.txt(x + 42, 155, name, 17, INK, 600)
-    q.txt(width - 32, 155, "纵轴为承载指标 S（%） · 同形无孔体等于 100%", 17, MUTE, 400, "end")
+    q.txt(
+        width - 32,
+        155,
+        "纵轴为承载指标 " + ("S" if op is None else "P") + "（%） · 同形无孔体等于 100%",
+        17,
+        MUTE,
+        400,
+        "end",
+    )
     for ix, p in enumerate(LABELS):
         left = 28 + (ix % 4) * 357
         top = 181 + int(ix / 4) * 223
@@ -123,9 +136,11 @@ def curve_grid(st, j=0, wall=6, alternative=None, early=False):
         for val in (0, 25, 50, 75, 100):
             q.line(x(val), y(0), x(val), y(1), "#E3EBED", 0.8)
             q.txt(x(val), y(0) + 20, val, 13, MUTE, 400, "middle")
-        for m, color in ((1, NAVY), (0, TEAL)):
-            pts = [(x(st.d[i]), y(st.s[i, 2 * j + m])) for i in ids]
-            q.path(pts, color, 2.6)
+        draw = ((1, NAVY), (0, TEAL)) if op is None else ((1, NAVY), (2, RUST), (0, TEAL))
+        for m, color in draw:
+            values = st.s[:, 2 * j + m] if op is None else op.web[:, 3 * j + m]
+            pts = [(x(st.d[i]), y(values[i])) for i in ids]
+            q.path(pts, color, 2.6, "5 3" if m == 2 else None)
             for a, b in pts:
                 if early:
                     q.point(a, b, 2.7, color)
@@ -144,12 +159,15 @@ def curve_grid(st, j=0, wall=6, alternative=None, early=False):
         (
             "横轴为稀疏填充密度（%），各图使用相同刻度。",
             "连线仅辅助阅读，图中包含未通过封顶筛选的点。",
-            "曲线跳变和平台来自实际切片走线。",
-            "S 取决于孔隙、网格和应力判据，不能当作实测破坏强度。",
+            "两弯曲方向的曲线可能重合。密度相邻不保证指标递增。",
+            "指标取决于孔隙、网格和应力判据，不能当作实测破坏强度。",
         )
     ):
         q.txt(x0 + 21, y0 + 74 + i * 32, s, 17, INK)
-    q.footer("160 × 24 mm 平放 · 0.4 mm 喷嘴 · 0.20 mm 层高 · 顶底各 5 层 · Q99 名义模型")
+    q.footer(
+        "160 × 24 mm 平放 · 0.4 mm 喷嘴 · 0.20 mm 层高 · 顶底各 5 层 · Q99 "
+        + ("等效应力" if op is None else "正最大主应力")
+    )
     return q.output()
 
 
@@ -169,20 +187,23 @@ def axis(q, x, y, w, h, xticks, yticks, lo, hi, bottom, top, xtext, ytext):
     return fx, fy
 
 
-def time_cloud(st, j=0, m=0, wall=6):
-    pos = 2 * j + m
-    title = "打印时间与" + ("拉伸", "弯曲")[m] + "承载"
+def time_cloud(st, j=0, m=0, wall=6, op=None):
+    code = "S" if op is None else "P"
+    response = st.s[:, 2 * j + m] if op is None else op.web[:, 3 * j + m]
+    name = ("拉伸", "弯曲")[m] if op is None else ("拉伸", "顶面受拉", "底面受拉")[m]
+    title = "打印时间与" + name + "承载指标 " + code
     q = Svg(1340, 825, title)
     good = (st.w == wall) & st.roof2[:, j]
     groups = np.flatnonzero(good)
-    base = st.s[st.loc[HILBERT], pos] * 100
+    base = response[st.loc[HILBERT]] * 100
     q.header(
         "02   /   TIME × RESPONSE",
         title,
-        f"厚度 {SIZES[j]} mm · 固定 {wall} 圈墙 · {len(groups):,} 个通过本梁封顶筛选的设置 · 横带为 6 墙满填希尔伯特的 S ± 2 个百分点",
+        f"厚度 {SIZES[j]} mm · 固定 {wall} 圈墙 · {len(groups):,} 个通过本梁封顶筛选的设置 · 横带为 6 墙满填希尔伯特的 {code} ± 2 个百分点",
     )
     ts = st.cost[:, 2 * j] / 60
-    a = st.s[:, pos] * 100
+    a = response * 100
+    ymax = max(100, 10 * math.ceil(max(a[groups]) / 10))
     low = max(0, math.floor(ts[groups].min() / 20) * 20)
     high = math.ceil(ts[groups].max() / 20) * 20
     tstep = 20 if high - low <= 260 else 40
@@ -193,13 +214,13 @@ def time_cloud(st, j=0, m=0, wall=6):
         935,
         503,
         list(range(low, high + 1, tstep)),
-        range(0, 101, 10),
+        range(0, ymax + 1, 10),
         low,
         high,
         0,
-        100,
+        ymax,
         "整件 Studio 估时（min）",
-        "模拟承载 S（%）",
+        f"模拟承载 {code}（%）",
     )
     q.rect(fx(low), fy(base + 2), 935, fy(base - 2) - fy(base + 2), "#FAE5CC")
     q.line(fx(low), fy(base), fx(high), fy(base), RUST, 1.6, "8 5")
@@ -261,10 +282,16 @@ def numbered(q, pts, left, top, width, height):
         q.txt(i, j + 4.5, f"{n:02}", 13, PAPER, 700, "middle")
 
 
-def paired_plot(st, wall=6, mode="band"):
+def paired_plot(st, wall=6, mode="band", op=None):
     joint = mode == "joint"
     axis_id = "relative_high" if joint else "beam_a"
-    vals, ok = component(st, axis_id)
+    if op is None:
+        vals, ok = component(st, axis_id)
+    elif joint:
+        vals, ok = op.factor(3), st.roof
+    else:
+        vals, ok = op.web[:, 0], st.roof2[:, 0]
+    tag = "S" if op is None else "P"
     tar = 1.0 if joint else vals[st.loc[HILBERT]]
     scope = "固定 " + str(wall) + " 圈墙" if wall else "1–8 圈墙"
     hits = []
@@ -296,6 +323,12 @@ def paired_plot(st, wall=6, mode="band"):
         if joint
         else f"12 mm 厚梁 · 拉伸 S 为 {100 * tar - 2:.1f}%–{100 * tar + 2:.1f}%"
     )
+    if op is not None:
+        sub = (
+            "两梁 36 项拉开与层向指标都达到 6 墙满填希尔伯特"
+            if joint
+            else sub.replace("拉伸 S", "正主应力拉伸 P")
+        )
     W, H = 1510, 925
     q = Svg(W, H, title)
     q.header(
@@ -324,7 +357,7 @@ def paired_plot(st, wall=6, mode="band"):
     )
     pts = []
     pos = [959, 993, 1218, 1314, 1391, 1475]
-    for k, lab in enumerate(["#", "图案", "墙 / %", "min", "g", "R %" if joint else "S %"]):
+    for k, lab in enumerate(["#", "图案", "墙 / %", "min", "g", "R %" if joint else tag + " %"]):
         q.txt(pos[k], 160, lab, 16, MUTE, 600, "end" if k >= 2 else "start")
     q.line(950, 172, 1477, 172)
     row_h = min(35, 638 / len(hits))
@@ -351,15 +384,13 @@ def paired_plot(st, wall=6, mode="band"):
     q.txt(
         80,
         838,
-        "R 为四项承载相对对应参照的最小比例，100% 恰好过线。"
+        "R 为" + ("四" if op is None else "36") + "项承载相对对应参照的最小比例，100% 恰好过线。"
         if joint
-        else "带内点允许略低于目标。花费相近时可对照右列的实际 S。",
+        else "带内点允许略低于目标。花费相近时可对照右列的 " + tag + "。",
         16,
         MUTE,
     )
-    q.footer(
-        "按 12 mm 梁最短估时选点和编号。已检查封顶几何。Locked Zag 的表皮与骨架均为 100%。"
-    )
+    q.footer("按 12 mm 梁最短估时选点和编号。已检查封顶几何。Locked Zag 的表皮与骨架均为 100%。")
     return q.output()
 
 
@@ -460,6 +491,20 @@ def main():
         same_high=paired_plot(st, mode="joint"),
         real=measured(),
     )
+    if not early:
+        from fracture import Opening
+
+        op = Opening(st)
+        items.update(
+            p_curves=curve_grid(st, op=op),
+            p_curves_thin=curve_grid(st, j=1, op=op),
+            p_time_tension=time_cloud(st, op=op),
+            p_time_top=time_cloud(st, m=1, op=op),
+            p_time_bottom=time_cloud(st, m=2, op=op),
+            p_matched=paired_plot(st, op=op),
+            p_high=paired_plot(st, mode="joint", op=op),
+            p_high_any=paired_plot(st, wall=0, mode="joint", op=op),
+        )
     for k, v in items.items():
         (dst / (k + ".svg")).write_text(v, encoding="utf8", newline="\n")
     print("Figures", len(items), "settings", st.n)
