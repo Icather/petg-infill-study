@@ -96,12 +96,19 @@ def finish(folder, row, rho, u, mix, info):
     return out
 
 
-def batch(root, selected=None, previous=False):
+def batch(root, selected=None, previous=False, *, integer=False, pending=False):
     start = time.monotonic()
     folder = root / "solve"
     folder.mkdir(exist_ok=True, parents=True)
-    rows = sorted(read("data/v2/voxel.csv"), key=key)
-    ideals = [base(sh)[1] for sh in CELLS]
+    if pending:
+        assert integer and not previous
+        rows = sorted(
+            (json.loads(path.read_text("utf8")) for path in (root / "integer").glob("*.json")),
+            key=key,
+        )
+    else:
+        rows = sorted(read("data/v2/integer.csv" if integer else "data/v2/voxel.csv"), key=key)
+    ideals = [] if integer else [base(sh)[1] for sh in CELLS]
     if selected:
         rows = [r for r in rows if r["case"] in selected]
         assert len(rows) == len(set(selected))
@@ -157,8 +164,9 @@ def batch(root, selected=None, previous=False):
     bad = [r["case"] for r in result if not r["converged"]]
     if bad:
         raise ValueError("Pending convergence: " + str(bad))
-    if not selected:
-        writecsv(DATA / "fea.csv", result)
+    if not selected and not pending:
+        assert len(result) == (22352 if integer else 8226)
+        writecsv(DATA / ("fea_integer.csv" if integer else "fea.csv"), result)
     print("Solved", len(result), "seconds", round(time.monotonic() - start, 1), flush=True)
 
 
@@ -167,5 +175,13 @@ if __name__ == "__main__":
     p.add_argument("--cache", type=Path, required=True)
     p.add_argument("--case", action="append")
     p.add_argument("--read-only", action="store_true")
+    p.add_argument(
+        "--integer", action="store_true", help="integer extension instead of initial grid"
+    )
+    p.add_argument(
+        "--pending",
+        action="store_true",
+        help="process the present extension cache, no publication CSV yet",
+    )
     a = p.parse_args()
-    batch(a.cache, a.case, a.read_only)
+    batch(a.cache, a.case, a.read_only, integer=a.integer, pending=a.pending)
