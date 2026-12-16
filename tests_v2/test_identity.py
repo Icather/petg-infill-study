@@ -5,6 +5,7 @@ import unittest
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "src"))
+from direct_output import header_duration
 from identity_v2 import analyze
 from lopes_density import BAR, PANEL, load
 from lopes_density import analyze as lopes
@@ -28,6 +29,20 @@ def fake(lines):
 
 
 class GeometryChecks(unittest.TestCase):
+    def test_print_time_with_days(self):
+        for field, seconds in (
+            ("4d 7h 49m 28s", 373768),
+            ("21h 15s", 75615),
+            ("3m", 180),
+            ("1d", 86400),
+        ):
+            self.assertEqual(header_duration("; total estimated time: " + field + "\n"), seconds)
+        for bad in ("", "4 days", "1h7", "3x 1s", "1s 2d", "1m 4m"):
+            with self.assertRaises(ValueError):
+                header_duration("; total estimated time: " + bad + "\n")
+        with self.assertRaises(ValueError):
+            header_duration("model time: 4d")
+
     def test_two_shapes_required(self):
         data = fake([[("A", "A", 22), ("B", "B", 18)], [("A", "A", 22), ("C", "C", 18)]])
         tally, rows, _ = analyze(data, "main")

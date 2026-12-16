@@ -22,6 +22,18 @@ enable_arc_fitting slow_down_for_layer_cooling slow_down_layer_time slow_down_mi
 use_relative_e_distances""".split()
 
 
+def header_duration(header):
+    """Studio writes day fields on long prints. Reject partial matches and unknown units."""
+    match = re.search(r"total estimated time:\s*([^\r\n;]+)", header)
+    if not match:
+        raise ValueError("No total estimated time")
+    duration = match.group(1).strip()
+    units = re.fullmatch(r"(?:(\d+)d\s*)?(?:(\d+)h\s*)?(?:(\d+)m\s*)?(?:(\d+)s)?", duration)
+    if not duration or not units:
+        raise ValueError("Unsupported duration " + duration)
+    return sum(int(x or 0) * s for x, s in zip(units.groups(), (86400, 3600, 60, 1), strict=True))
+
+
 def parse(folder, cfg, case):
     geo, w, d, a, r = case
     result = json.loads((folder / "result.json").read_text("utf8"))
@@ -53,11 +65,7 @@ def parse(folder, cfg, case):
         assert settings[k] == str(ref), (k, settings[k], ref)
     seconds = int(plate["total_predication"])
     grams = round(plate["filaments"][0]["total_used_g"], 2)
-    header_s = re.search(r"total estimated time: ([0-9hms ]+)", header)[1]
-    assert (
-        sum(int(t) * dict(h=3600, m=60, s=1)[u] for t, u in re.findall(r"(\d+)([hms])", header_s))
-        == seconds
-    )
+    assert header_duration(header) == seconds, (header_duration(header), seconds)
     assert grams == float(re.search(r"total filament weight \[g\] : ([0-9.]+)", header)[1])
     rec = dict(
         case=key(case),

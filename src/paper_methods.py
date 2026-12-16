@@ -220,6 +220,11 @@ def methods():
 
 def background():
     plate = tabledata("plates")
+    thick = tabledata("blocks_high")
+    assert [
+        int(one(thick, shape="block", pattern=t)["seconds"])
+        for t in ("zig-zag", "concentric", "hilbertcurve")
+    ] == [91733, 92516, 373768]
     board = []
     for side in (40, 80, 120, 160):
         for w in (1, 6):
@@ -280,6 +285,9 @@ def background():
         ),
         call(
             "160 mm 方板上直线的估时比同心少 206 秒。同心相对希尔伯特省 20 小时 33 分 34 秒。此表没有求方板的受力，不能据时间宣布某个图案对任意板件最强。"
+        ),
+        small(
+            "同样边长改为 40 mm 厚，直线、同心、希尔伯特分别需 25:28:53、25:41:56 和 103:49:28。直线比希尔伯特省 75.5% 时间，多 5.13 g，三者都通过封顶几何筛查。"
         ),
         small(
             "封闭空壳只用于时间分解，未保证可成功跨距封顶。温控、加减速、空移和桥接也会改变增量。上述总时间均采用同版本切片估值。"

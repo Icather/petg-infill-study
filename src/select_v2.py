@@ -51,8 +51,9 @@ class TopAudit:
         if exe:
             self.cfg = profile(exe)
             self.cache.mkdir(exist_ok=True, parents=True)
-        for f in ("footprint", "extra_tops", "stress_tops"):
-            for r in read("data/slice/" + f + ".csv"):
+        paths = [f"data/slice/{f}.csv" for f in ("footprint", "extra_tops", "stress_tops")]
+        for path in [*paths, "data/v2/blocks_high.csv"]:
+            for r in read(path):
                 s, k = r["shape"], setting(r)
                 if (s, k) in self.known:
                     check = self.known[s, k]
@@ -145,9 +146,8 @@ def results(st, exe=None, cache=None, output=True):
     fronts = []
     decisions = []
     near = []
-    # An optional wide block at the 100% Hilbert reference hit a resource guard.
-    # If this setting competes in any ranked front, it must still pass audit.check.
-    for k in [*CONTROL[:3], STRAIGHT, (6, 100, "concentric"), BASELINES[3], (2, 4, "crosszag")]:
+    # Include all four reference settings, even when a cheaper choice wins.
+    for k in [*CONTROL[:4], STRAIGHT, (6, 100, "concentric"), BASELINES[3], (2, 4, "crosszag")]:
         audit.check(k)
     for name in AUDIT:
         if name in LEVELS:

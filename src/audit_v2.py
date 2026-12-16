@@ -296,6 +296,7 @@ def wide_records():
         S / "footprint.csv",
         S / "extra_tops.csv",
         S / "stress_tops.csv",
+        D / "blocks_high.csv",
         D / "tops.csv",
         D / "challenge_tops.csv",
     ):

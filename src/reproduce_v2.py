@@ -57,6 +57,7 @@ def plan(a):
         for label, flags in ARMS.items():
             yield step("simulate-" + label, "simulate", *cache, "--opening", *flags)
     yield step("study")
+    yield step("block_study", None, *both)
     yield step("select_v2", None, *both)
     for name in ("ablate_v2", "matches", "fracture", "bracket_v2"):
         yield step(name)
