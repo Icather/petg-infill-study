@@ -63,6 +63,27 @@ def check(path, shots=None, channel="msedge"):
         assert page.evaluate(
             "matching.every(a=>a.r[1]===a.b[1]&&a.b[2]-a.r[2]<=1&&Math.abs(a.s-0.60)<0.0000001)"
         )
+        if not preview:
+            assert page.locator("#iTable tbody tr").count() == 22
+            assert "八角螺旋" in page.locator("#iSummary").inner_text()
+            page.select_option("#irule", "8")
+            assert not page.locator("#iTable .pass").count()
+            page.fill("#idensity", "100")
+            assert page.locator("#iTable tbody tr").count() == 0
+            page.click("#iReset")
+            for key in ("hole", "waist", "slot", "elbow"):
+                page.select_option("#ig", key)
+                for code in ("regular", "oriented", "fine"):
+                    page.select_option("#iv", code)
+                    assert page.locator("#sTable tbody tr").count() == 3
+            page.select_option("#ih", "6")
+            page.select_option("#im", "down")
+            page.select_option("#itest", "ztail")
+            assert page.locator("#shape6").is_visible()
+            page.select_option("#iv", "regular")
+            page.select_option("#igroup", "all")
+            assert page.locator("#sTable tbody tr").count() >= 59
+            assert not errs, errs
         page.click("#general")
         page.select_option("#rule", "min")
         page.select_option("#preference", "mass")

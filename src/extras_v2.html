@@ -1,0 +1,35 @@
+<section id="range" class="addition">
+<div class="bar"><div><div class="k">05 &nbsp; / &nbsp; 两图案之间</div><h2>哪些图案的用时和承载都落在网格与希尔伯特之间？</h2></div></div>
+<p>只比较同墙数、同密度的主试验。每一项都取两个端点中较小和较大的值，方向允许互换。两根梁的整件时间都须严格落在开区间内，相等不计。</p>
+<div class="controls">
+<label>墙圈数<select id="iw"></select></label>
+<label>稀疏密度 %<input type="number" id="idensity" value="25" min="1" max="99" step="1"></label>
+<label>受力条件<select id="irule">
+<option value="6">两梁正主应力 6 项</option><option value="7">两梁等效应力 4 项</option>
+<option value="8">前两项同时满足</option><option value="9">张开与层向全部 36 项</option>
+<option value="10">正主应力留 1 个百分点、时间留 30 秒</option></select></label>
+<label class="tick"><input type="checkbox" id="iroof" checked>三者均通过梁封顶筛选</label>
+<button id="iReset">恢复 6 圈 25%</button></div>
+<p class="notice" id="iSummary" aria-live="polite"></p>
+<div class="tablebox"><table id="iTable"><thead><tr><th>图案</th><th>12 mm 时间</th><th>6 mm 时间</th><th>时间余量 s</th><th>主拉余量 pp</th><th>等效余量 pp</th><th>张开及层向</th><th>判定</th></tr></thead><tbody></tbody></table></div>
+<p class="small">余量取最接近端点的最小带符号距离。负值表示至少一项超出区间。pp 为百分点。100% 时网格不在当前版本可用图案中。这里的 Locked Zag 沿用初始骨架和外皮设置。</p>
+<details><summary>展开 6 圈墙、1% 至 99% 的图案区间图</summary>
+<div class="wideplot">@@between_w6@@</div></details>
+</section>
+<section id="other" class="addition">
+<div class="bar"><div><div class="k">06 &nbsp; / &nbsp; 异形件</div><h2>换成带孔、开槽或拐角的试件后，排名会变吗？</h2></div></div>
+<p>所有形状都重新切片和建模。选择同一形状下的受力方式，再比较满填同心、直线与希尔伯特。每个方向的相对承载都以该方向、该几何的连续实心模型为分母。请勿由百分比跨形状换算能承受的牛顿数。</p>
+<div class="controls">
+<label>形状<select id="ig"></select></label>
+<label>厚度<select id="ih"><option>6</option><option selected>12</option></select></label>
+<label>工况<select id="im"></select></label>
+<label>计算模型<select id="iv"></select></label>
+<label>比较指标<select id="itest"></select></label>
+<label>范围<select id="igroup"><option value="control">满填三种 · 6 圈</option><option value="all">全部已算组合</option><option value="hits">达到本形状的高载参照</option></select></label></div>
+<p class="notice" id="sSummary" aria-live="polite"></p>
+<div class="tablebox"><table id="sTable"><thead><tr><th>图案</th><th>墙圈数</th><th>密度</th><th>整件估时</th><th>耗材 g</th><th>相对实心模型</th><th>相对 6 圈满填希尔伯特</th></tr></thead><tbody></tbody></table></div>
+<p class="small">表内按整件估时排序。单项达标仅用于此处对比。细网格与沿丝方向只复核 6 圈满填的三种图案。槽梁按端部导向加载，直角臂固定上端并在右端加载。没有模拟孔内螺钉的接触和预紧。</p>
+<details open><summary>四个形状下的同心与直线对照，随上面的厚度切换</summary>
+<div id="shape6" class="wideplot" hidden>@@shape_6@@</div>
+<div id="shape12" class="wideplot">@@shape_12@@</div></details>
+</section>

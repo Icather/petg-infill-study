@@ -71,10 +71,24 @@ footer{padding:0 0 50px;color:var(--sub);font-size:13px}
 @media(max-width:1010px){.wrap,nav{padding-left:22px;padding-right:22px}.tiers{grid-template-columns:repeat(auto-fit,minmax(180px,1fr))}.grid2{grid-template-columns:1fr}.tablebox{max-height:none}.matchFig{position:static}.split{grid-template-columns:minmax(0,1.5fr) minmax(236px,1fr)}header{gap:13px}.info{flex:0 0 260px}}
 @media(max-width:760px){.wrap,nav{padding-left:12px;padding-right:12px}section{padding:18px 15px;margin-bottom:16px}header,.split,.summary{display:block}.summary p{margin:8px 0}.info{margin-top:14px;max-width:unset}nav{gap:8px 15px}nav strong{flex:1 0 90%}header{padding:14px 2px}.tiers{grid-template-columns:repeat(2,minmax(0,1fr))}.tier:last-child{grid-column:span 2}.tier strong{font-size:17px}.bar{flex-wrap:wrap}canvas,#matched canvas{height:320px}.controls{gap:8px}.legend{gap:7px 12px}.summary p,body,.note{font-size:14px}#detail{margin-top:12px;min-height:unset}label.field{min-width:126px}#tiles{grid-template-columns:repeat(auto-fit,minmax(min(230px,100%),1fr))}#experimental .tablebox{overflow:auto}#experimental svg{min-width:730px}#target{width:90px}td,th{padding-left:6px;padding-right:6px}}
 @media print{body{background:white}nav,.buttons,button.primary{display:none}section{break-before:page;overflow:visible;padding:12px}.tablebox{max-height:none;overflow:visible}.matchFig{position:static}#tiles{grid-template-columns:repeat(3,1fr)}.tile{break-inside:avoid}}
+
+.addition .controls{display:flex;flex-wrap:wrap;gap:12px;align-items:end;max-width:100%}
+.addition label{min-width:0;display:flex;flex-direction:column;gap:5px;max-width:100%}
+.addition .tick{flex-direction:row;gap:8px;align-items:center;padding:6px}
+.addition select,.addition input,.addition button{max-width:100%}
+#idensity{width:89px}
+.addition .pass{color:var(--teal);font-weight:700;background:#edf7f4}
+.addition .endPoint{background:#f0f5fa;color:var(--blue)}
+.addition details{margin-top:16px;border-top:1px solid var(--line);padding:14px 0 0}
+.addition summary{color:var(--teal);cursor:pointer;font-weight:bold}
+.wideplot{overflow:auto;width:100%;margin-top:10px}
+.wideplot svg{display:block;width:100%;min-width:760px;height:auto}
+.addition .notice{border-left:3px solid var(--teal);padding:.75em 1em;background:var(--tint)}
+.addition td,.addition th{white-space:nowrap}
 </style>
 </head>
 <body>
-<nav><strong>PETG &nbsp; / &nbsp; Bambu Studio</strong><a href="#hero">五档选择</a><a href="#study">强度与时间</a><a href="#match">同强度比较</a><a href="#patterns">22 种曲线</a><a href="#experimental">实测对照</a><a href="#method">方法</a></nav>
+<nav><strong>PETG &nbsp; / &nbsp; Bambu Studio</strong><a href="#hero">五档选择</a><a href="#study">强度与时间</a><a href="#match">同强度比较</a><a href="#patterns">22 种曲线</a>@@MENU@@<a href="#experimental">实测对照</a><a href="#method">方法</a></nav>
 <div class="wrap">
 <header>
 <div><div class="k">A1 &nbsp; / &nbsp; PETG BASIC &nbsp; / &nbsp; 0.4 mm 喷嘴 &nbsp; / &nbsp; 0.20 mm 层高</div>
@@ -140,15 +154,16 @@ footer{padding:0 0 50px;color:var(--sub);font-size:13px}
 <p class="small" id="tileLabel"></p><div class="legend" id="tileLegend"></div>
 <div id="tiles"></div>
 </section>
+@@EXTRA@@
 <section id="experimental">
-<div class="k">05 &nbsp; / &nbsp; 文献数据</div><h2>有实测破坏强度的独立对照</h2>
+<div class="k">07 &nbsp; / &nbsp; 文献数据</div><h2>有实测破坏强度的独立对照</h2>
 <div class="tablebox" style="max-height:unset">@@OBSERVED@@</div>
 <p class="small">该组强度是三件试样的实测均值，时间为论文表列值。与本页平放梁的几何、打印参数和评价方式不同。<a href="https://doi.org/10.2991/978-94-6463-982-7_24">查看原论文</a></p>
 <div class="rule"></div>
 <div class="tablebox" style="max-height:unset">@@LIU@@</div>
 <p class="small">同一 PETG 试样设计的 16 组对照。第 4 组在该表中同时最强、最快。把节材也列为目标后，有 6 个组合互不占优。<a href="https://doi.org/10.53941/jimme.2026.100006">查看 Liu 等的试验</a></p></section>
 <section id="method">
-<div class="k">06 &nbsp; / &nbsp; 使用边界</div><h2>怎样从模拟读到真实零件</h2>
+<div class="k">08 &nbsp; / &nbsp; 使用边界</div><h2>怎样从模拟读到真实零件</h2>
 <div class="rule"></div>
 <h3>从完整件开始</h3>
 <p>从 160 × 24 mm 试梁取中央 48 mm，逐条按挤出量放入 0.4 × 0.4 × 0.2 mm 网格。在中央 32 mm 比较同一载荷下的局部应力。把刚度比乘以实心体和试件的应力分位数之比得到相对承载指标。正最大主应力更关注局部拉开，等效应力衡量多轴受力。单项模型都没有标定首裂载荷。默认散点使用一个受力方向。高载判断请同时比较多项指标。</p>
@@ -592,4 +607,6 @@ function init(){
   window.addEventListener("resize",()=>{clearTimeout(pending);pending=setTimeout(()=>{drawScatter();drawCost()},100)});
 }
 init();
+;
+@@RANGE@@
 </script></body></html>

@@ -123,6 +123,14 @@ def run(exe, cache, conf, case):
         if fp != json.loads(dest.read_text())["config_sha256"]:
             raise ValueError("Use a fresh cache for changed settings")
         return
+    # This profile slices successfully but cannot be packaged in a sliced 3MF.
+    # Keep the exact same project and invoke the CLI's direct output path.
+    if a == "2dlattice":
+        from direct_output import DIRECT, output
+
+        if case in DIRECT:
+            output(exe, cache, cfg, case)
+            return
     with tempfile.TemporaryDirectory(dir=cache) as wd:
         p = Path(wd)
         box(p / "in.3mf", SHAPES[geo], cfg)

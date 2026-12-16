@@ -8,6 +8,7 @@ import numpy as np
 
 from all_patterns import LABELS
 from build import read
+from extras_v2 import augment
 from figures_v2 import measured
 from liu import plot as liu
 from study import (
@@ -143,6 +144,7 @@ def main():
     target = a.preview / "preview.html" if early else ROOT / "docs/strength.html"
     text = template.replace("@@BUNDLE@@", payload).replace("@@OBSERVED@@", measured())
     text = text.replace("@@LIU@@", liu())
+    text = augment(text, early)
     assert "@@" not in text
     target.write_text(text, encoding="utf8", newline="\n")
     print(
