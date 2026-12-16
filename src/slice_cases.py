@@ -196,6 +196,15 @@ def run(exe, cache, conf, case):
                 "use_relative_e_distances",
             ):
                 assert cfg[k] == check[k], (k, cfg[k], check[k])
+            if a == "lockedzag":
+                for field in (
+                    "skin_infill_density",
+                    "skeleton_infill_density",
+                    "skin_infill_depth",
+                    "locked_skin_infill_pattern",
+                    "locked_skeleton_infill_pattern",
+                ):
+                    assert check[field] == cfg[field], (field, cfg[field], check[field])
             plate = ET.fromstring(z.read("Metadata/slice_info.config")).find(".//plate")
             f = {e.get("key"): e.get("value") for e in plate.findall("metadata")}
             assert f["outside"] == "false" and f["support_used"] == "false"

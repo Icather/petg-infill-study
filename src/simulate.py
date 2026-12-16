@@ -96,8 +96,11 @@ def finish(folder, row, rho, u, mix, info):
     return out
 
 
-def batch(root, selected=None, previous=False, *, integer=False, pending=False):
+def batch(root, selected=None, previous=False, *, integer=False, pending=False, locked=False):
     start = time.monotonic()
+    if locked:
+        assert not pending and not integer
+        root = root / "locked"
     folder = root / "solve"
     folder.mkdir(exist_ok=True, parents=True)
     if pending:
@@ -107,8 +110,9 @@ def batch(root, selected=None, previous=False, *, integer=False, pending=False):
             key=key,
         )
     else:
-        rows = sorted(read("data/v2/integer.csv" if integer else "data/v2/voxel.csv"), key=key)
-    ideals = [] if integer else [base(sh)[1] for sh in CELLS]
+        stem = "locked" if locked else "integer" if integer else "voxel"
+        rows = sorted(read("data/v2/" + stem + ".csv"), key=key)
+    ideals = [] if (integer or locked) else [base(sh)[1] for sh in CELLS]
     if selected:
         rows = [r for r in rows if r["case"] in selected]
         assert len(rows) == len(set(selected))
@@ -126,7 +130,7 @@ def batch(root, selected=None, previous=False, *, integer=False, pending=False):
     if previous:
         assert not todo
     with ThreadPoolExecutor(max_workers=1) as pool:
-        pending = None
+        future = None
         for i, row in enumerate(todo):
             case, sh = row["case"], row["shape"]
             if (root / "pause.txt").exists():
@@ -139,12 +143,12 @@ def batch(root, selected=None, previous=False, *, integer=False, pending=False):
             if max(info["residual_axial"], info["residual_bending"]) >= TOL:
                 print("Retry", case, info, flush=True)
                 u, mix, info = grids[sh].solve(rho, tol=TOL, limit=65536)
-            if pending:
-                done = pending.result()
+            if future:
+                done = future.result()
                 track[done["case"]] = done
                 if not done["converged"]:
                     print("Unconverged", done["case"], flush=True)
-            pending = pool.submit(finish, folder, row, rho, u.get(), mix, info)
+            future = pool.submit(finish, folder, row, rho, u.get(), mix, info)
             if i < 20 or (i + 1) % 50 == 0:
                 print(
                     i + 1,
@@ -156,8 +160,8 @@ def batch(root, selected=None, previous=False, *, integer=False, pending=False):
                     round(time.monotonic() - start, 1),
                     flush=True,
                 )
-        if pending:
-            done = pending.result()
+        if future:
+            done = future.result()
             track[done["case"]] = done
     result = [track[r["case"]] for r in work]
     assert len(result) == len(work) == len(track)
@@ -165,8 +169,11 @@ def batch(root, selected=None, previous=False, *, integer=False, pending=False):
     if bad:
         raise ValueError("Pending convergence: " + str(bad))
     if not selected and not pending:
-        assert len(result) == (22352 if integer else 8226)
-        writecsv(DATA / ("fea_integer.csv" if integer else "fea.csv"), result)
+        assert len(result) == (1386 if locked else 22352 if integer else 8226)
+        writecsv(
+            DATA / ("fea_locked.csv" if locked else "fea_integer.csv" if integer else "fea.csv"),
+            result,
+        )
     print("Solved", len(result), "seconds", round(time.monotonic() - start, 1), flush=True)
 
 
@@ -183,5 +190,6 @@ if __name__ == "__main__":
         action="store_true",
         help="process the present extension cache, no publication CSV yet",
     )
+    p.add_argument("--locked", action="store_true", help="paired skin and skeleton variation")
     a = p.parse_args()
-    batch(a.cache, a.case, a.read_only, integer=a.integer, pending=a.pending)
+    batch(a.cache, a.case, a.read_only, integer=a.integer, pending=a.pending, locked=a.locked)
