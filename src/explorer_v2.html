@@ -1,0 +1,592 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="color-scheme" content="light"><title>PETG 填充与起裂 · 交互研究图集</title>
+<style>
+*{box-sizing:border-box}
+:root{--ink:#183342;--sub:#516a77;--teal:#006f65;--blue:#21649a;--rust:#af431a;--line:#d5e0e2;--tint:#f2f7f7;--pet:#724890}
+body{margin:0;color:var(--ink);font:15px/1.6 "Microsoft YaHei","PingFang SC",system-ui,sans-serif;background:#f4f7f6;font-variant-numeric:tabular-nums}
+html{scroll-padding:20px}
+a{color:var(--teal);text-underline-offset:4px}
+nav,.wrap{max-width:1360px;margin:auto;padding:0 38px}
+nav{display:flex;gap:19px;flex-wrap:wrap;align-items:center;padding-top:22px;padding-bottom:18px;font-size:14px}
+nav a{text-decoration:none;color:var(--sub)}
+nav strong{margin-right:auto;font-size:14px;letter-spacing:1px}
+nav strong:before{content:"";display:inline-block;width:22px;height:9px;margin-right:9px;background:var(--teal)}
+header{padding:27px 0 22px;display:flex;justify-content:space-between;align-items:center;gap:32px}
+h1,h2,h3,p{margin:0}h1{font-size:clamp(30px,3.3vw,54px);font-weight:730;letter-spacing:-.03em;line-height:1.3;margin-bottom:13px}
+h2{font-size:clamp(21px,2vw,29px);line-height:1.35;font-weight:700}h3{font-size:18px;margin-bottom:7px}p{max-width:78ch}
+header p,.small,small,section>p{color:var(--sub)}.small,small{font-size:13px}
+section{margin:0 0 26px;border:1px solid var(--line);border-radius:13px;padding:26px 28px;background:white}
+.bar,.controls,.legend,.buttons{display:flex;flex-wrap:wrap;align-items:center;gap:12px}
+.bar{justify-content:space-between;margin:0 0 15px;gap:13px}
+.k{font-size:12px;letter-spacing:1.7px;color:var(--teal);font-weight:750;margin-bottom:5px}
+button,select,input{font:inherit;font-size:14px;color:var(--ink);background:white;border:1px solid #bacbcc;border-radius:7px;max-width:100%;padding:8px 11px;line-height:1.4;min-height:40px}
+input[type=checkbox]{min-height:0;width:16px;height:16px;vertical-align:middle;accent-color:var(--teal)}
+select,button{cursor:pointer}button:hover,select:hover{border-color:var(--teal);background:#f1faf8}button:focus-visible,select:focus-visible,input:focus-visible,summary:focus-visible,[tabindex]:focus-visible{outline:3px solid #d99128;outline-offset:2px}
+button.primary{background:var(--teal);color:white;border-color:var(--teal);font-weight:600}
+button.primary:hover{background:#064d49}
+select{padding-right:12px}label{display:flex;gap:6px;font-size:13px;color:var(--sub);align-items:center}
+label.field{display:grid;gap:4px;flex:1 1 auto;min-width:110px}
+.note{padding:14px 17px;border-left:3px solid var(--teal);background:#e9f5f1;color:#254d4b;font-size:14px;max-width:unset}
+.note.alert{background:#fff4e7;border-color:var(--rust);color:#83401e}
+.info{flex:0 0 320px;max-width:420px;font-size:14px}
+.tiers{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:10px;margin:14px 0}
+.tier{padding:13px 14px 14px;margin:0;text-align:left;min-width:0;display:flex;flex-direction:column;align-items:flex-start;gap:4px;border-color:var(--line)}
+.tier.active{border:2px solid var(--teal);background:#f0f9f7;padding:12px 13px 13px}
+.tier b{font-size:15px}.tier strong{font-size:19px;line-height:1.25;margin:9px 0 3px;color:var(--teal);overflow-wrap:anywhere}
+.tier small{margin-top:auto}.tier em{font-style:normal;font-size:12px;background:var(--tint);padding:2px 5px;border-radius:4px;color:var(--sub)}
+.tier.infeasible strong{color:var(--rust)}
+.split{display:grid;grid-template-columns:minmax(0,1.75fr) minmax(260px,1fr);gap:16px;margin:17px 0}
+.summary{border-top:1px solid var(--line);padding:14px 0;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:20px}
+.summary p{font-size:14px;color:var(--sub)}
+.summary strong{color:var(--ink);font-size:16px}
+#detail{background:var(--tint);border-radius:10px;padding:16px;min-height:340px}
+#detail span{color:var(--sub)}#detail div.row{display:flex;gap:8px;justify-content:space-between;padding:6px 0;border-bottom:1px solid #dae6e6;font-size:14px}
+#detail div.row b{text-align:right;font-weight:650}
+#detail h3{font-size:20px;line-height:1.4}
+.hint{margin:12px 0 4px;font-size:13px;color:var(--sub)}
+#focus,#cloud,#matched{position:relative;min-width:0}canvas{display:block;width:100%;height:402px;touch-action:pan-y;outline-offset:4px}
+#matched canvas{height:425px}.legend{gap:16px;font-size:13px;color:var(--sub);margin:11px 0}
+.dot:before{content:"";display:inline-block;width:10px;height:10px;background:currentColor;border-radius:50%;margin:0 6px 0 0}
+#tip{position:fixed;pointer-events:none;max-width:min(310px,95vw);z-index:100;color:white;font-size:13px;background:#163747f5;border:1px solid #557e86;box-shadow:0 4px 17px #19344625;border-radius:8px;padding:11px 14px}#tip[hidden]{display:none}
+.rule{height:1px;background:var(--line);margin:18px 0}
+#tiles{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(248px,100%),1fr));gap:11px;margin-top:15px}
+.tile{text-align:left;display:block;min-width:0;background:#f9fbfb;border:1px solid var(--line);padding:11px}
+.tile.active{border-color:var(--teal);background:#ebf8f3;box-shadow:inset 0 0 0 1px var(--teal)}
+.tile>div{display:flex;align-items:center;justify-content:space-between;margin-bottom:7px;gap:3px}
+.tile svg{display:block;width:100%;height:auto}
+.tile strong{font-size:15px;font-weight:650}.tile small{font-size:12px}
+.grid2{display:grid;grid-template-columns:minmax(320px,1fr) minmax(400px,1.1fr);gap:24px;align-items:start;margin-top:15px}
+.tablebox{overflow:auto;max-height:560px;scrollbar-width:thin}
+table{width:100%;border-collapse:collapse;font-size:13px;white-space:nowrap}
+th,td{text-align:right;padding:7px 8px;border-bottom:1px solid #e0e9e9}
+td:first-child,th:first-child{text-align:left}th{background:var(--tint);position:sticky;top:0;color:#355761;font-weight:600}
+tr.active td{background:#e4f4f0}td button{padding:0;border:none;min-height:29px;font-size:13px;color:var(--teal);text-align:left}
+.matchFig{position:sticky;top:18px}
+summary{cursor:pointer;color:var(--teal);font-weight:600;padding:9px 0}details p{margin-bottom:9px;color:var(--sub)}
+#experimental svg{display:block;max-width:100%;height:auto}
+footer{padding:0 0 50px;color:var(--sub);font-size:13px}
+#target{width:100px}#matchCount{font-size:15px;font-weight:600;color:var(--teal)}
+#measurement{margin:10px 0 12px}#hero{margin-top:6px}#qualifier{margin:7px 0 13px}
+@media(max-width:1010px){.wrap,nav{padding-left:22px;padding-right:22px}.tiers{grid-template-columns:repeat(auto-fit,minmax(180px,1fr))}.grid2{grid-template-columns:1fr}.tablebox{max-height:none}.matchFig{position:static}.split{grid-template-columns:minmax(0,1.5fr) minmax(236px,1fr)}header{gap:13px}.info{flex:0 0 260px}}
+@media(max-width:760px){.wrap,nav{padding-left:12px;padding-right:12px}section{padding:18px 15px;margin-bottom:16px}header,.split,.summary{display:block}.summary p{margin:8px 0}.info{margin-top:14px;max-width:unset}nav{gap:8px 15px}nav strong{flex:1 0 90%}header{padding:14px 2px}.tiers{grid-template-columns:repeat(2,minmax(0,1fr))}.tier:last-child{grid-column:span 2}.tier strong{font-size:17px}.bar{flex-wrap:wrap}canvas,#matched canvas{height:320px}.controls{gap:8px}.legend{gap:7px 12px}.summary p,body,.note{font-size:14px}#detail{margin-top:12px;min-height:unset}label.field{min-width:126px}#tiles{grid-template-columns:repeat(auto-fit,minmax(min(230px,100%),1fr))}#experimental .tablebox{overflow:auto}#experimental svg{min-width:730px}#target{width:90px}td,th{padding-left:6px;padding-right:6px}}
+@media print{body{background:white}nav,.buttons,button.primary{display:none}section{break-before:page;overflow:visible;padding:12px}.tablebox{max-height:none;overflow:visible}.matchFig{position:static}#tiles{grid-template-columns:repeat(3,1fr)}.tile{break-inside:avoid}}
+</style>
+</head>
+<body>
+<nav><strong>PETG &nbsp; / &nbsp; Bambu Studio</strong><a href="#hero">五档选择</a><a href="#study">强度与时间</a><a href="#match">同强度比较</a><a href="#patterns">22 种曲线</a><a href="#experimental">实测对照</a><a href="#method">方法</a></nav>
+<div class="wrap">
+<header>
+<div><div class="k">A1 &nbsp; / &nbsp; PETG BASIC &nbsp; / &nbsp; 0.4 mm 喷嘴 &nbsp; / &nbsp; 0.20 mm 层高</div>
+<h1>填充图案、打印时间与起裂</h1>
+<p id="coverage"></p></div>
+<div class="info note">走线和时间来自拓竹切片。承载指标由三维弹性模型计算，100% 代表相同外形的无孔基准。没有测量首裂载荷，不可用作安全载荷。</div>
+</header>
+<section id="hero">
+<div class="bar"><div><div class="k">01 &nbsp; / &nbsp; 选择工况</div><h2>在达到门槛的组合中兼顾时间和用料</h2></div>
+<label>筛选方法<select id="methodChoice"><option value="resistant">抗裂补充筛选</option><option value="robust">25 项跨模型筛选</option><option value="main">原定等效应力模型</option></select></label></div>
+<p id="ruleNote" class="small"></p>
+<div id="tiers" class="tiers"></div>
+<div class="summary" id="summary"></div>
+<div class="note" id="verdict"></div>
+<details><summary>怎样定义这五档，什么叫最优</summary><p>按外观、轻载、一般承力、高载、超高载预先选定五项相对门槛。分别比较 12 和 6 mm 厚梁所需的时间与质量，每项与可行集的最小值相除，选择四项中最大相对超额最小的点。同分再看四项平均值、墙数、密度和图案代码。入选点还需要通过小方块、面板和大方块的封顶支承检查。</p><p>外观仅考察顶面支承几何。后续三档使用参照件对应的模拟承载指标作为门槛。超高载要求各规定指标至少为同形无孔基准的 95%。这里的无孔参考值不等于聚合物分子的理论强度。多项检查之间有关联，通过项数不能换算成开裂概率。</p></details>
+</section>
+<section id="study">
+<div class="bar"><div><div class="k">02 &nbsp; / &nbsp; 单项响应</div><h2 id="cloudHeading">强度与时间散点图</h2></div><button id="reset">恢复 6 圈墙对照</button></div>
+<div class="controls">
+<label class="field">试梁厚度<select id="shape"><option value="0">12 mm</option><option value="1">6 mm</option></select></label>
+<label class="field">墙圈数<select id="walls"><option value="0">全部墙数</option></select></label>
+<label class="field">重点图案<select id="pattern"></select></label>
+<label class="field">纵轴指标<select id="measure">
+<option value="px">正主应力 · 拉伸</option><option value="pt">正主应力 · 顶面受拉</option><option value="pb">正主应力 · 底面受拉</option>
+<option value="a">等效应力 · 拉伸</option><option value="b">等效应力 · 弯曲</option>
+<option value="ka">相对刚度 · 拉伸</option><option value="kb">相对刚度 · 弯曲</option>
+<option value="weak">两梁四项 S 最低值</option><option value="joint">四项相对高载参照</option><option value="jointP">36 项起裂相对高载参照</option>
+</select></label>
+<label class="field">横轴<select id="axis"><option value="time">整件估时</option><option value="net">相对同墙空壳增时</option><option value="density">名义填充密度</option><option value="grams">整件耗材</option></select></label>
+</div>
+<div id="measurement" class="controls">
+<label><input type="checkbox" id="roof" checked>散点与匹配只看封顶支承合格点</label>
+<label><input type="checkbox" id="lock">Locked Zag 同步调整表皮和骨架</label>
+<label><input type="checkbox" id="focusOnly">散点只显示重点图案和两个参照图案</label>
+</div>
+<p class="small" id="metricInfo"></p>
+<div class="split">
+<div id="cloud"><canvas id="plot" aria-label="打印成本或密度与模拟指标的散点图" tabindex="0"></canvas><div class="legend" id="legend"></div><p class="hint" id="cloudCount"></p></div>
+<aside id="detail"></aside>
+</div>
+<button id="download" class="primary">导出当前散点 CSV</button>
+<details><summary>怎样读图与切换图案</summary>
+<p>悬停可读点，点击可固定该组合。全墙数模式下不同墙数不连线。下方小图可切换重点图案。切换横轴不会更改匹配表中使用的整件时间。空壳保留同样的墙圈数和顶底各 5 层，差值仍受空移、冷却和封顶走线影响。</p>
+<p>默认稀疏填充滑块不控制 Locked Zag 的表皮和骨架密度。那两个参数默认均为 100%。开启额外开关后同时改变三个密度，五档表仍使用默认工艺。顶面通过几何判据不等于表面一定平整。</p>
+</details>
+</section>
+<section id="match">
+<div class="bar"><div><div class="k">03 &nbsp; / &nbsp; 同强度的时间与耗材</div><h2>把不同图案放在同一门槛下比较</h2></div><span id="matchCount"></span></div>
+<p class="small" id="matchContext"></p>
+<div class="controls" style="margin-top:15px">
+<label>目标 % <input id="target" type="number" min="0" max="500" step="any" value="60"></label>
+<label>匹配规则<select id="rule"><option value="min">至少达到</option><option value="band">相差不超过 2 个百分点</option><option value="interp">相邻整数点内插</option></select></label>
+<label>每种图案选<select id="preference"><option value="time">整件最快</option><option value="mass">整件最轻</option><option value="near">离目标最近</option></select></label>
+<button data-goal="g" id="general">一般承力参照</button><button data-goal="h" id="high">高载参照</button><button data-goal="s" id="solid">无孔体 95%</button>
+</div>
+<p class="small" id="qualifier"></p>
+<div class="grid2"><div class="matchFig" id="matched"><canvas id="cost" aria-label="匹配后的单件估时与克数散点图" tabindex="0"></canvas><p class="small" id="inspectCost"></p></div>
+<div class="tablebox"><table id="matches"><thead><tr><th>序号 · 图案</th><th>圈</th><th>密度 %</th><th>min</th><th>g</th><th>指标 %</th><th>点数</th></tr></thead><tbody></tbody></table></div></div>
+<div class="buttons"><button id="csvMatch" class="primary">导出匹配表 CSV</button><button id="allMatch">比较全部墙数</button></div>
+</section>
+<section id="patterns">
+<div class="bar"><div><div class="k">04 &nbsp; / &nbsp; 图案对照</div><h2 id="tileHeader">密度与承载曲线</h2></div><label>固定墙圈数<select id="wall2"></select></label></div>
+<p class="small" id="tileLabel"></p><div class="legend" id="tileLegend"></div>
+<div id="tiles"></div>
+</section>
+<section id="experimental">
+<div class="k">05 &nbsp; / &nbsp; 文献数据</div><h2>有实测破坏强度的独立对照</h2>
+<div class="tablebox" style="max-height:unset">@@OBSERVED@@</div>
+<p class="small">该组强度是三件试样的实测均值，时间为论文表列值。与本页平放梁的几何、打印参数和评价方式不同。<a href="https://doi.org/10.2991/978-94-6463-982-7_24">查看原论文</a></p></section>
+<section id="method">
+<div class="k">06 &nbsp; / &nbsp; 使用边界</div><h2>怎样从模拟读到真实零件</h2>
+<div class="rule"></div>
+<h3>从完整件开始</h3>
+<p>从 160 × 24 mm 试梁取中央 48 mm，逐条按挤出量放入 0.4 × 0.4 × 0.2 mm 网格。在中央 32 mm 比较同一载荷下的局部应力。把刚度比乘以实心体和试件的应力分位数之比得到相对承载指标。正最大主应力更关注局部拉开，等效应力衡量多轴受力。单项模型都没有标定首裂载荷。默认散点使用一个受力方向。高载判断请同时比较多项指标。</p>
+<div class="rule"></div>
+<h3>有预裂纹时另看裂纹扩展</h3>
+<p>在两侧墙和上下表面引入 0.8、1.6、3.2 mm 初始裂纹，比较柔度变化。缺口位置以及裂面实际结合面积会改变排序。材料层间剥离、螺丝孔、冲击、长期蠕变与热环境还需要针对实际零件验证。该项未被混入完整件五档优化。</p>
+<div class="rule"></div>
+<p><a href="https://github.com/Icather/petg-infill-study">公开仓库与可复现实验</a> &nbsp; · &nbsp; <a href="https://github.com/Icather/petg-infill-study/releases/tag/v2.0.0">定版报告与数据</a></p>
+</section>
+<footer>版本 2.0.0 &nbsp; · &nbsp; 所有计算图表可离线使用。外部链接需要网络。表中显示值已取整，门槛计算使用原始精度。</footer>
+</div>
+<div id="tip" hidden></div>
+<script>
+"use strict";
+const data=@@BUNDLE@@;
+
+const by=id=>document.getElementById(id), val=id=>by(id).value,
+choose=(id,v)=>{by(id).value=String(v)}, set=(id,s)=>by(id).textContent=s,
+fill=(id,s)=>by(id).innerHTML=s, optName=id=>by(id).selectedOptions[0].text,
+fmt=(a,n=1)=>a==null||!Number.isFinite(a)?"—":a.toFixed(n),
+pct=(a,n=1)=>fmt(100*a,n)+"%", mins=a=>fmt(a/60,1)+" min",
+duration=a=>Math.floor(a/3600)+" 时 "+String(Math.floor(a%3600/60)).padStart(2,"0")+" 分 "+String(Math.round(a%60)).padStart(2,"0")+" 秒",
+name=r=>data.names[r[0]]+" · "+r[1]+" 圈 · "+r[2]+"%",
+label=r=>r[1]+" 圈 · "+r[2]+"% "+data.names[r[0]],
+ref=i=>data.rows[data.refs[i]], H=ref(3), G=ref(2),
+rIndex=r=>r[0]+"_"+r[1]+"_"+r[2],
+P=data.patterns.indexOf("hilbertcurve"),Q=data.patterns.indexOf("grid"), C=data.patterns.indexOf("concentric"),
+lockid=data.patterns.indexOf("lockedzag"), TOL=1e-12,
+colors={ink:"#183342",muted:"#506b75",line:"#dbe4e6",blue:"#1762a3",green:"#007b70",rust:"#b94a1d",gold:"#c7881b",light:"#cedadf",pet:"#734aa2"};
+let selection=3, selected=H, cloudRows=[], matching=[], rendered=[], costPts=[], studyRows=data.rows, exactGoal=0.6, hasGoal=false, preview=data.preview, tilesWall=6;
+const metric=()=>val("measure"),shape=()=>+val("shape"),unit=()=>shape()===0?"12 mm":"6 mm",
+wFilter=()=>+val("walls"),pattern=()=>+val("pattern"),costAt=r=>r[3+2*shape()],gramsAt=r=>r[4+2*shape()],
+netAt=r=>costAt(r)-data.base[r[1]][shape()],joint=m=>m==="joint"||m==="jointP"||m==="weak",
+ratio=m=>m==="joint"||m==="jointP",displayMatch=()=>optName("measure")+" · "+unit()+" 成本 · "+optName("walls")+(wFilter()?" 圈墙":"");
+function value(r,m=metric(),j=shape()){
+  switch(m){
+    case "jointP":return r[30];
+    case "joint":return Math.min(...[7,8,9,10].map(k=>r[k]/H[k]));
+    case "weak":return Math.min(...r.slice(7,11));
+    case "px":case "pt":case "pb":return r[24+3*j+["px","pt","pb"].indexOf(m)];
+    default:return r[7+2*j+({a:0,b:1,ka:4,kb:5})[m]];
+  }
+}
+function activeRoof(r){return joint(metric())?r[15]===3:Boolean(r[15]&(1<<shape()))}
+function groupColor(k){
+  if(k===P)return colors.rust;
+  if(k===Q)return colors.blue;
+  if(k===pattern())return colors.green;
+  return "#a8bdc6";
+}
+function resetGoal(v,source){
+  exactGoal=v;hasGoal=Boolean(source);by("target").value=String(+(v*100).toFixed(3));
+  by("target").title=source||"自定模型目标";
+}
+function goal(){return exactGoal}
+function updateGoal(which){
+  if(which==="g")resetGoal(value(G),"一般承力参照");
+  else if(which==="h")resetGoal(value(H),"高载参照");
+  else resetGoal(.95,"95% 门槛");
+}
+function header(){
+  const items=data[val("methodChoice")];
+  set("ruleNote",({main:"原定主分析用等效应力 Q99。轻载只要求拉伸，其余承力档还要求弯曲。",
+  robust:"检查六种应力口径、十六种几何或材料变动和三种方向假设，轻载只要求拉伸。",
+  resistant:"额外检查两种厚度、拉伸和两种弯曲方向共 36 项张开指标，同时保留 25 项跨模型检查。轻载也要求弯曲。"})[val("methodChoice")]+(preview?" 预览只按已完成配对的单一判据选点，未加其他模型和额外三种宽面要求。高载先按桌面速查表用 6 圈 100% 同心。":""));
+  fill("tiers",data.tiers.map((t,l)=>{
+    const r=items[l]!=null?data.rows[items[l]]:null;
+    return '<button class="tier '+(l===selection?'active ':'')+(r?'':'infeasible')+'" data-level="'+l+'" aria-pressed="'+(l===selection)+'"><b>0'+(l+1)+' &nbsp; '+t+'</b>'+
+    (r?'<strong>'+data.names[r[0]]+'</strong><em>'+r[1]+' 圈墙 · '+r[2]+'%</em><small>'+mins(costAt(r))+' · '+fmt(gramsAt(r),2)+' g</small>':
+      '<strong>没有通过项</strong><small>查看最接近的点</small>')+'</button>';
+  }).join(""));
+  const l=selection, r=items[l]!=null?data.rows[items[l]]:null, anchor=l===4?null:ref(l);
+  let t=l===0?"顶面支承不低于试装基准允许范围":l===4?"无孔基准的 95%":label(anchor);
+  const first= l===0?"只要求封顶支承几何。":"相同指标分别考察两种厚度。";
+  const info= r?("12 mm 梁 "+duration(r[3])+"，"+fmt(r[4],2)+" g<br>6 mm 梁 "+duration(r[5])+"，"+fmt(r[6],2)+" g"):"候选表保留空缺。没有把其他门槛算成通过。";
+  fill("summary",'<p>该档门槛<br><strong>'+t+'</strong><br>'+first+'</p><p>当选工艺 · 卡片显示 '+unit()+' 厚梁成本<br><strong>'+(r?label(r):"没有通过项")+'</strong><br>'+info+'</p>');
+  let note;
+  if(!r){
+    const near=data.alt.nearest==null?null:data.rows[data.alt.nearest];
+    note=near?'原定四项中，最弱一项最高的组合是 '+label(near)+'，最低值为 '+pct(value(near,"weak"),2)+'。它只用于对照，不能据此声称达到超高载。':'当前数据没有满足门槛的点。';
+  } else if(l===0){
+    note="外观档仅用于试装。顶面跨度、散热和表面质量还需实物确认，不能直接拿它承力。";
+  } else if(l===4){
+    note="当前门槛仅相对于无孔弹性基准。未测量真实 PETG 的理论极限。";
+  } else {
+    function delta(x,y){const d=(x/y-1)*100;return Math.abs(d)<.005?"持平":(d<0?"少 ":"多 ")+fmt(Math.abs(d),2)+"%"}
+    note="与 "+unit()+" 参照件相比，整件估时"+delta(costAt(r),costAt(anchor))+"，耗材"+delta(gramsAt(r),gramsAt(anchor))+"。以下散点和匹配表可单独变更条件，五档表保持原研究口径。";
+  }
+  by("verdict").className="note"+(r?"":" alert");set("verdict",note);
+}
+function detail(r){
+  if(!r){fill("detail","当前筛选没有数据");return}
+  const j=shape(),w=r[1], ok=Boolean(r[15]&(1<<j)), anchor=H;
+  const item=(label,v)=>'<div class="row"><span>'+label+'</span><b>'+v+'</b></div>';
+  const options=[
+    ["本项指标",pct(value(r),2)],["整件估时",duration(costAt(r))],
+    ["估计耗材",fmt(gramsAt(r),2)+" g"],["相对同墙空壳", (netAt(r)>0?"+":"")+mins(netAt(r))],
+    ["正主应力拉伸",pct(value(r,"px"),2)],
+    ["弯曲 · 顶面 / 底面受拉",pct(value(r,"pt"))+" / "+(preview?"待算":pct(value(r,"pb")))],
+    ["等效应力 · 拉 / 弯",pct(value(r,"a"))+" / "+pct(value(r,"b"))],
+    ["支承 D99 / 最长悬空段",fmt(r[18+2*j],2)+" / "+fmt(r[19+2*j],2)+" mm"],
+    ["当前梁支承筛查",ok?"通过":"未通过"]
+  ];
+  fill("detail",'<div class="k">已选点 &nbsp; / &nbsp; '+unit()+'</div><h3>'+name(r)+'</h3>'+
+    options.map(t=>item(...t)).join("")+
+    '<p class="hint">本项 6 圈 100% 希尔伯特参照为 '+pct(value(anchor),2)+'。名义密度与实际挤出量可能不同。</p>');
+}
+function dot(label,color){return '<span style="color:'+color+'" class="dot">'+label+'</span>'}
+function prepare(){
+  const m=metric(), f=pattern();
+  studyRows=by("lock").checked?data.rows.filter(r=>r[0]!==lockid).concat(data.locked):data.rows;
+  cloudRows=studyRows.filter(r=>(!wFilter()||r[1]===wFilter())&&(!by("roof").checked||activeRoof(r)));
+  if(!selected||!cloudRows.some(r=>r===selected)){
+    let candidates=cloudRows.filter(r=>r[0]===f);
+    selected=candidates.find(r=>r[2]===100)||candidates.at(-1)||cloudRows[0];
+  }
+  fill("legend",dot("希尔伯特",colors.rust)+dot("网格",colors.blue)+(![P,Q].includes(f)?dot(data.names[f],colors.green):"")+
+    (by("focusOnly").checked?"":dot("其他图案","#6e8996"))+'<span>虚线为匹配目标</span>');
+  const explanations={joint:"两梁拉伸、弯曲共四项 S 各自除以 6 圈 100% 希尔伯特对应值，取最低比例。100% 为达到该参照。",
+    jointP:"两梁各三方向、六种起裂指标，共 36 项分别除以 6 圈 100% 希尔伯特对应值再取最低比例。此图没有合入其余 25 项检查。",
+    weak:"两梁拉伸和弯曲四项等效应力 S 的最低值。100% 为同形无孔体。",
+    ka:"刚度按无孔体归一化，不能从刚度直接读出破坏载荷。",kb:"刚度按无孔体归一化，不能从刚度直接读出破坏载荷。"};
+  set("metricInfo",(explanations[m]||((m.startsWith("p")?"按最大主应力正部":"按 von Mises 应力")+"的体积加权 Q99 计算相对承载。100% 为同形无孔体。"))+
+    (by("lock").checked?" 现用同步密度补充实验。":""));
+  set("cloudHeading",optName("measure")+"与"+optName("axis"));
+  const interp=by("rule").querySelector('[value="interp"]');
+  if(joint(m)&&val("rule")==="interp")choose("rule","min");
+  interp.disabled=joint(m);
+  by("general").disabled=ratio(m);by("solid").disabled=ratio(m);
+  if(!joint(m)) by("shape").title="切换厚度，同时更新指标和成本";
+  else by("shape").title="联合指标保留两种厚度，此处只切换成本";
+  set("matchContext",displayMatch()+"。匹配表始终比较全部 22 种图案，按当前厚度的整件时间和耗材计。");
+}
+function pickTier(l,changeView){
+  selection=l;
+  const i=data[val("methodChoice")][l];
+  if(changeView){
+    const r=i!=null?data.rows[i]:data.rows[data.alt.nearest];
+    if(r){selected=r;choose("pattern",r[0]);choose("walls",r[1]);tilesWall=r[1];choose("wall2",r[1])}
+    by("roof").checked=true;by("lock").checked=false;
+    choose("measure",l===4?"weak":l===3?(val("methodChoice")==="resistant"?"jointP":"joint"):(val("methodChoice")==="resistant"?"px":"a"));
+    if(l>0)updateGoal(l===4?"s":l===3?"h":"g");
+    if(l===1)resetGoal(value(ref(1)),"轻载参照");
+    if(l===0)resetGoal(value(ref(0)),"试装参照的指标，仅供比较");
+  }
+  refresh();
+}
+function downloadCSV(file,rows){
+  const encoded=rows.map(r=>r.map(x=>'"'+String(x??"").replaceAll('"','""')+'"').join(",")).join("\r\n")+"\r\n";
+  const url=URL.createObjectURL(new Blob(["\ufeff",encoded],{type:"text/csv;charset=utf-8;"})),a=document.createElement("a");
+  a.href=url;a.download=file;document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),900);
+}
+function tipAt(event,html){
+  const t=by("tip");
+  t.innerHTML=html;t.hidden=false;
+  t.style.left=Math.max(5,Math.min(innerWidth-t.offsetWidth-9,event.clientX+12))+"px";
+  t.style.top=Math.max(5,Math.min(innerHeight-t.offsetHeight-8,event.clientY+12))+"px";
+}
+function context(id){
+  let el=by(id),W=Math.round(el.clientWidth),h=Math.round(el.clientHeight);
+  const d=Math.min(window.devicePixelRatio||1,3);
+  el.width=W*d;el.height=h*d;
+  let c=el.getContext("2d");
+  c.setTransform(d,0,0,d,0,0);
+  return [c,W,h]
+}
+function range(arr,zero=false){
+  const lo=Math.min(...arr),hi=Math.max(...arr),dx=Math.max(0.02,hi-lo,Math.abs(hi)*.035)*.065;
+  if(zero&&lo>=0)return [0,Math.max(.1,hi+dx)];
+  return [lo-dx,hi+dx];
+}
+function axes(c,W,h,xspan,yspan,xLabel,yLabel,unitY=false){
+  const L=W<420?42:57,R=W-17,T=40,B=h-54;
+  const x=v=>L+(R-L)*(v-xspan[0])/(xspan[1]-xspan[0]), y=v=>B-(B-T)*(v-yspan[0])/(yspan[1]-yspan[0]);
+  c.font='12px "Microsoft YaHei",sans-serif';c.fillStyle=colors.muted;c.textAlign="left";
+  c.fillText(yLabel,2,17);
+  const ticks=(span,count)=>{
+    const raw=(span[1]-span[0])/count,base=10**Math.floor(Math.log10(raw));
+    const gap=[1,2,2.5,5,10].find(v=>v*base>=raw-1e-12)*base;
+    let list=[];
+    for(let i=Math.ceil(span[0]/gap);i*gap<span[1]+1e-9;i++)list.push([i*gap,+((i*gap).toFixed(3))]);
+    return list;
+  }
+  c.strokeStyle=colors.line;c.lineWidth=1;c.textAlign="center";
+  for(const [n,t] of ticks(xspan,W<450?5:8)){
+    c.beginPath();c.moveTo(x(n),T);c.lineTo(x(n),B);c.stroke();c.fillText(t,x(n),B+18);
+  }
+  c.textAlign="right";
+  for(const [n,t] of ticks(yspan,7)){
+    c.beginPath();c.moveTo(L,y(n));c.lineTo(R,y(n));c.stroke();c.fillText(t+(unitY?"%":""),L-7,y(n)+4);
+  }
+  c.textAlign="center";c.fillText(xLabel,(L+R)/2,h-8);
+  c.strokeStyle="#829ca6";c.beginPath();c.moveTo(L,T);c.lineTo(L,B);c.lineTo(R,B);c.stroke();
+  return {x,y,L,R,T,B};
+}
+function circle(c,x,y,r,fill,stroke=""){
+  c.beginPath();c.arc(x,y,r,0,2*Math.PI);c.fillStyle=fill;c.fill();
+  if(stroke){c.lineWidth=1.2;c.strokeStyle=stroke;c.stroke()}
+}
+function drawScatter(){
+  const [c,w,h]=context("plot"),f=pattern(),m=metric(),which=val("axis");
+  const getx=({time:r=>costAt(r)/60,net:r=>netAt(r)/60,density:r=>r[2],grams:gramsAt})[which],
+        tickLabel=({time:"整件估时（min）",net:"相对同墙空壳增时（min）",density:"稀疏填充密度（%）",grams:"整件耗材（g）"})[which];
+  const r0=cloudRows.filter(r=>!by("focusOnly").checked||[P,Q,f].includes(r[0]));
+  const points=r0.map(r=>({r,x:getx(r),y:100*value(r)}));
+  const spanX=which==="density"?[-1,101]:range(points.length?points.map(p=>p.x):[0,1]);
+  const spanY=range([100,...points.map(p=>p.y)],true);
+  const ax=axes(c,w,h,spanX,spanY,tickLabel,optName("measure")+"（%）",true);
+  const threshold=goal()*100;
+  if(threshold<=spanY[1]){
+    c.setLineDash([6,4]);c.strokeStyle=colors.pet;c.beginPath();c.moveTo(ax.L,ax.y(threshold));c.lineTo(ax.R,ax.y(threshold));c.stroke();c.setLineDash([]);
+  }
+  rendered=[];
+  for(const p of points.sort((a,b)=>Number([P,Q,f].includes(a.r[0]))-Number([P,Q,f].includes(b.r[0])))){
+    const k=p.r[0],focal=[P,Q,f].includes(k),xx=ax.x(p.x),yy=ax.y(p.y);
+    rendered.push({x:xx,y:yy,r:p.r});
+    c.globalAlpha=focal?(wFilter()?.88:.55):(wFilter()?.52:.22);
+    circle(c,xx,yy,focal?(wFilter()?3.0:2.1):1.65,groupColor(k));
+  }
+  c.globalAlpha=1;
+  const hit=rendered.find(p=>p.r===selected);
+  if(hit){circle(c,hit.x,hit.y,7,"#ffffffa0",colors.ink);circle(c,hit.x,hit.y,4,groupColor(hit.r[0]),colors.ink)}
+  set("cloudCount",points.length.toLocaleString("zh-CN")+" 个离散点 · 目标 "+pct(goal(),2)+(threshold>spanY[1]?"（超出当前图幅）":"")+" · 选点看具体工艺。");
+}
+
+
+function matchTable(){
+  const rule=val("rule"),pref=val("preference"),t=goal();
+  const groups=data.names.map(()=>[]);
+  for(const r of cloudRows)groups[r[0]].push(r);
+  matching=[];
+  const blanks=[];
+  for(let k=0;k<groups.length;k++){
+    let a=groups[k],options=[];
+    const actual=r=>({p:k,w:r[1],d:r[2],t:costAt(r),g:gramsAt(r),s:value(r),r,b:r});
+    for(let i=0;i<a.length;i++){
+      const r=a[i],v=value(r),b=a[i+1],same=Math.abs(v-t)<=TOL;
+      if((rule==="min"&&v>=t-TOL)||(rule==="band"&&Math.abs(v-t)<=.02+TOL)||(rule==="interp"&&same))options.push(actual(r));
+      if(rule==="interp"&&!same&&b&&r[1]===b[1]&&r[2]+1===b[2]&&Math.abs(value(b)-t)>TOL&&(v-t)*(value(b)-t)<0){
+        const x=(t-v)/(value(b)-v);
+        options.push({p:k,w:r[1],d:r[2]+x,t:costAt(r)+x*(costAt(b)-costAt(r)),g:gramsAt(r)+x*(gramsAt(b)-gramsAt(r)),s:t,r,b});
+      }
+    }
+    if(!options.length){blanks.push(k);continue}
+    options.sort((a,b)=>{
+       const e=Math.abs(a.s-t)-Math.abs(b.s-t),dt=a.t-b.t,dg=a.g-b.g;
+       return (pref==="near"?e||dt||dg:pref==="mass"?dg||dt||b.s-a.s:dt||dg||(rule==="band"?e:b.s-a.s))||a.w-b.w||a.d-b.d;
+    });
+    matching.push({...options[0],n:options.length});
+  }
+  matching.sort((a,b)=>a.t-b.t||a.g-b.g||a.p-b.p);
+  set("matchCount",matching.length+" / 22 种有匹配");
+  set("qualifier",({min:"低于目标的点全部排除，高于目标的方案也能入选。",band:"只看目标两侧各 2 个百分点内的离散点，可能略低于目标。",interp:"仅在同一图案、同一墙数且相邻两个整数密度都可用时作线性内插。小数密度属于估计，点开查看左端实算点。"})[rule]+
+  " 表中按整件时间排序。点数为每种图案满足规则的点或交点数。"+(hasGoal?" 目标保留参照值原始精度。":""));
+  fillMatches(blanks);
+}
+function fillMatches(blanks){
+  by("matches").querySelector("tbody").innerHTML=matching.map((a,i)=>
+    '<tr data-i="'+i+'" class="'+(selected===a.r?"active":"")+'"><td><button data-index="'+i+'">'+String(i+1).padStart(2,"0")+' · '+data.names[a.p]+'</button></td><td>'+a.w+
+    '</td><td>'+fmt(a.d,a.b===a.r?0:2)+'</td><td>'+fmt(a.t/60)+'</td><td>'+fmt(a.g,2)+'</td><td>'+fmt(100*a.s,2)+'</td><td>'+a.n+'</td></tr>'
+  ).join("")+blanks.map(i=>'<tr style="color:#667d87"><td>'+data.names[i]+'</td><td colspan="5">无符合点</td><td>0</td></tr>').join("");
+}
+function desc(a){return data.names[a.p]+" · "+a.w+" 圈 "+fmt(a.d,a.b===a.r?0:2)+"% · "+mins(a.t)+" · "+fmt(a.g,2)+" g · 指标 "+pct(a.s,2)}
+function showCost(i){
+  let a=matching[i];if(!a)return;
+  selected=a.r;choose("pattern",a.p);
+  set("inspectCost",desc(a)+(a.r!==a.b?"。内插区间 "+a.r[2]+"%–"+a.b[2]+"%。":"。已在上方选中。"));
+  if(wFilter()===0){tilesWall=a.w;choose("wall2",a.w)}
+  prepare();detail(selected);drawScatter();drawTiles();
+  by("matches").querySelectorAll("[data-i]").forEach(row=>row.classList.toggle("active",+row.dataset.i===i));
+}
+function drawCost(){
+  const [c,w,h]=context("cost");
+  costPts=[];
+  if(!matching.length){
+    c.fillStyle=colors.muted;c.textAlign="center";c.font='14px "Microsoft YaHei",sans-serif';
+    c.fillText("当前没有匹配点，可切换墙数或目标",w/2,h/2);set("inspectCost","没有满足条件的图案。");return;
+  }
+  const t=matching.map(v=>v.t/60),g=matching.map(v=>v.g);
+  const ax=axes(c,w,h,range(t),range(g),"整件估时（min）","整件耗材（g）");
+  const pts=matching.map((a,i)=>({x:ax.x(t[i]),y:ax.y(g[i]),a,i}));
+  const hits=[];
+  const color=p=>p===P?colors.rust:p===Q?colors.blue:p===C?colors.green:"#495c76";
+  for(let obj of pts){
+    const {x,y,a,i}=obj;
+    let bx=x,byy=y,best=1e9;
+    for(let radius of [14,24,37,52,67,82,100,120]){
+      for(let k=0;k<16;k++){
+        const dir=(k/8-.25)*Math.PI,x0=x+radius*Math.cos(dir),y0=y+radius*Math.sin(dir);
+        if(x0<ax.L+10||x0>ax.R-9||y0<ax.T+8||y0>ax.B-10)continue;
+        let score=radius;
+        for(let r of hits) if(Math.hypot(r.bx-x0,r.byy-y0)<21)score+=500;
+        for(let r of pts) if(Math.hypot(r.x-x0,r.y-y0)<13)score+=60;
+        if(score<best){bx=x0;byy=y0;best=score}
+      }
+      if(best<radius+1)break;
+    }
+    hits.push({...obj,bx,byy});
+    c.beginPath();c.strokeStyle="#93a9b1";c.lineWidth=1;c.moveTo(x,y);c.lineTo(bx,byy);c.stroke();
+  }
+  for(let {x,y,bx,byy,i,a} of hits){
+    circle(c,x,y,4.25,color(a.p),"#fff");
+    circle(c,bx,byy,9.2,"#ffffff",color(a.p));
+    c.textAlign="center";c.font='bold 11px Arial';c.fillStyle=color(a.p);c.fillText(i+1,bx,byy+3.6);
+    costPts.push({x,y,i},{x:bx,y:byy,i});
+  }
+  set("inspectCost","实心点是时间和质量，空心圆编号对应表格。点按编号可查看该组合。重合值可直接从表格选取。");
+}
+function drawTiles(){
+  const m=metric(), j=shape(),wall=tilesWall;
+  let lines,legend;
+  if(m==="a"||m==="b"){
+    lines=["a","b"];legend=["等效 · 拉伸","等效 · 弯曲"];
+  }else if(m==="ka"||m==="kb"){
+    lines=["ka","kb"];legend=["刚度 · 拉伸","刚度 · 弯曲"];
+  }else if(m[0]==="p"){
+    lines=preview?["px","pt"]:["px","pt","pb"];legend=["正主 · 拉伸","正主 · 顶面受拉","正主 · 底面受拉"];
+  }else{
+    lines=[m];legend=[optName("measure")];
+  }
+  const palette=[colors.green,colors.blue,colors.rust];
+  const groups=data.names.map(()=>[]);
+  for(const r of studyRows)if(r[1]===wall)groups[r[0]].push(r);
+  const ymax=Math.max(1, Math.ceil(Math.max(0,...groups.flat(1).flatMap(r=>lines.map(l=>value(r,l,j))))*10)/10);
+  const px=d=>30+d*2.44,py=v=>137-v*122/ymax;
+  set("tileHeader","密度与"+(joint(m)?optName("measure"):m[0]==="k"?"刚度":"承载")+"曲线");
+  set("tileLabel",wall+" 圈 · "+(joint(m)?"两种厚度":unit())+" · 横轴为名义密度，纵轴为相对指标。包含未通过顶面筛查的点。"+
+    (preview?" 预览为部分离散点。":" 仅连接相邻整数密度。100% 只含软件接受的六种图案。")+(wFilter()===0?" 散点仍展示全部墙数。":""));
+  fill("tileLegend",lines.map((_,k)=>dot(legend[k],palette[k])).join("")+
+    '<span>'+(by("lock").checked?"Locked Zag 专用密度同步变化":"Locked Zag 专用密度固定 100%")+'</span>');
+  fill("tiles",groups.map((rows,k)=>{
+    let series="";
+    for(let q=lines.length-1;q>=0;q--){
+      let path="",last=-1;
+      for(const r of rows){let y=value(r,lines[q],j);
+        if(y==null)continue;
+        path+=(last+1===r[2]||preview&&last>=0?"L":"M")+fmt(px(r[2]),2)+" "+fmt(py(y),2);last=r[2];
+      }
+      series+='<path d="'+path+'" fill="none" stroke-linejoin="round" stroke="'+palette[q]+'" stroke-width="1.75"'+(q===2?' stroke-dasharray="4 2"':'')+'/>';
+    }
+    return '<button class="tile '+(k===pattern()?"active":"")+'" data-pat="'+k+'"><div><strong>'+data.names[k]+'</strong><small>'+
+      (rows.length?rows.length+" 点":"暂缺")+'</small></div><svg viewBox="0 0 286 163" aria-hidden="true" style="font-size:10px;fill:#526b77">'+
+    [0,ymax/2,ymax].map(v=>'<path d="M30 '+py(v)+' H274" stroke="#d5e2e4"/><text x="25" y="'+(py(v)+3)+'" text-anchor="end">'+Math.round(100*v)+'</text>').join("")+
+    [0,25,50,75,100].map(v=>'<path d="M'+px(v)+' 15 V137" stroke="#e3ebed"/><text x="'+px(v)+'" y="154" text-anchor="middle">'+v+'</text>').join("")+series+'</svg></button>';
+  }).join(""));
+}
+function nearest(e,id){
+  const r=by(id).getBoundingClientRect(),x=e.clientX-r.left,y=e.clientY-r.top;
+  let min=id==="plot"?100:195,which=null;
+  for(const p of id==="plot"?rendered:costPts){
+    if(Math.abs(x-p.x)>16)continue;
+    const d=(x-p.x)**2+(y-p.y)**2;
+    if(d<=min){which=p;min=d}
+  }
+  return which;
+}
+for(const id of ["plot","cost"]){
+  const el=by(id);
+  el.addEventListener("pointerleave",()=>by("tip").hidden=true);
+  el.addEventListener("pointermove",e=>{
+    const t=nearest(e,id);
+    el.style.cursor=t?"pointer":"default";
+    if(!t){by("tip").hidden=true;return}
+    if(id==="plot"){
+      const r=t.r;
+      tipAt(e,"<b>"+name(r)+"</b><br>"+pct(value(r),2)+" &nbsp; · &nbsp; "+mins(costAt(r))+" · "+fmt(gramsAt(r),2)+" g<br>相对空壳 "+mins(netAt(r))+" · "+(activeRoof(r)?"支承通过":"支承未通过"));
+    }else tipAt(e,desc(matching[t.i]));
+  });
+  el.addEventListener("click",e=>{
+    const t=nearest(e,id);by("tip").hidden=true;
+    if(!t)return;
+    if(id==="cost")showCost(t.i);
+    else {selected=t.r;choose("pattern",t.r[0]);tilesWall=t.r[1];choose("wall2",tilesWall);refresh()}
+  });
+}
+function refresh(){
+  header();prepare();detail(selected);matchTable();drawScatter();drawCost();drawTiles();
+}
+function init(){
+  set("coverage",preview?"预览 · "+data.rows.length+" 组已完成的双梁组合。尚未补齐整数密度，结果可能改变。":
+    "22 种图案，1–8 圈墙，"+data.rows.length.toLocaleString("zh-CN")+" 组参数。两根试梁都长 160 mm、宽 24 mm，沿 X 平放，厚 12 或 6 mm，顶底各 5 层。");
+  for(let i=1;i<=8;i++)for(const id of ["walls","wall2"])by(id).add(new Option(i,i));
+  data.names.forEach((name,i)=>by("pattern").add(new Option(name,i)));
+  if(preview){
+    set("coverage","临时图集 · "+data.rows.length+" 组已完成的配对工艺。尚未补齐密度，五档只展示主模型。若要立即打印请使用桌面速查表。");
+    for(const id of ["pb","jointP"])by("measure").querySelector('[value="'+id+'"]').disabled=true;
+    for(const id of ["robust","resistant"])by("methodChoice").querySelector('[value="'+id+'"]').disabled=true;
+    by("lock").disabled=true;choose("methodChoice","main");
+  }
+  by("tiers").addEventListener("click",e=>{
+    let el=e.target.closest("[data-level]");if(el)pickTier(+el.dataset.level,true);
+  });
+  by("methodChoice").addEventListener("change",()=>pickTier(selection,true));
+  by("matches").addEventListener("click",e=>{
+    let b=e.target.closest("[data-i]");if(b)showCost(+b.dataset.i);
+  });
+  by("tiles").addEventListener("click",e=>{
+    let b=e.target.closest("[data-pat]");if(!b)return;
+    choose("walls",tilesWall);choose("pattern",+b.dataset.pat);selected=null;
+    choose("axis","density");refresh();by("study").scrollIntoView();
+  });
+  for(const id of ["walls","wall2","shape","measure","axis","pattern","rule","preference","lock","roof","focusOnly"]){
+    by(id).addEventListener("change",()=>{
+      if(id==="walls"||id==="wall2"){
+        if(id==="wall2")choose("walls",val(id));
+        if(wFilter())tilesWall=wFilter();choose("wall2",tilesWall);
+      }
+      if(id==="measure"||id==="shape"){
+        if(hasGoal){
+          const kind=by("target").title;
+          if(kind==="轻载参照"&&!ratio(metric()))resetGoal(value(ref(1)),kind);
+          else if(kind==="一般承力参照"&&!ratio(metric()))updateGoal("g");
+          else if(kind==="95% 门槛"&&!ratio(metric()))updateGoal("s");
+          else updateGoal("h");
+        }
+      }
+      if(id==="pattern"||id==="walls"||id==="wall2"||id==="lock")selected=null;
+      refresh();
+    });
+  }
+  by("allMatch").onclick=()=>{choose("walls",0);refresh()};
+  for(const b of document.querySelectorAll("[data-goal]"))b.onclick=()=>{updateGoal(b.dataset.goal);refresh()};
+  by("target").addEventListener("input",()=>{
+    const v=by("target").valueAsNumber;
+    if(!Number.isFinite(v)||v<0||v>500)return;
+    hasGoal=false;exactGoal=v/100;by("target").title="自定模型目标";matchTable();drawCost();drawScatter();
+  });
+  by("target").addEventListener("change",()=>{if(!by("target").value||!by("target").checkValidity())resetGoal(exactGoal,"")});
+  by("download").onclick=()=>downloadCSV("PETG_当前散点.csv",[
+    ["图案","墙圈数","稀疏密度_pct","厚度_mm","秒","克","相对空壳秒","所选指标","所选指标_无量纲","等效拉","等效弯","拉刚度","弯刚度","正主拉","正主弯顶","正主弯底","当前条件支承通过","Locked_Zag专用密度同步"],
+    ...rendered.map(({r})=>[data.names[r[0]],r[1],r[2],shape()?6:12,costAt(r),gramsAt(r),netAt(r),optName("measure"),value(r),...["a","b","ka","kb","px","pt","pb"].map(m=>value(r,m)),+activeRoof(r),+(by("lock").checked&&r[0]===lockid)])]);
+  by("csvMatch").onclick=()=>downloadCSV("PETG_同强度比较.csv",[
+    ["所选指标","工况目标比值","厚度_mm","规则","偏好","图案","墙圈数","密度_pct","秒","克","指标比值","点数","区间左_pct","区间右_pct","Locked_Zag专用密度同步","要求支承通过"],
+    ...matching.map(a=>[optName("measure"),goal(),shape()?6:12,optName("rule"),optName("preference"),data.names[a.p],a.w,a.d,a.t,a.g,a.s,a.n,a.r[2],a.b[2],+(by("lock").checked&&a.p===lockid),+by("roof").checked])]);
+  by("reset").onclick=()=>{
+    choose("shape",0);choose("walls",6);choose("wall2",6);tilesWall=6;choose("pattern",C);choose("measure","px");choose("axis","time");choose("rule","min");choose("preference","time");by("roof").checked=true;by("lock").checked=false;by("focusOnly").checked=false;
+    selected=data.rows.find(r=>r[1]===6&&r[0]===C&&r[2]===100);updateGoal("h");refresh();
+  };
+  by("reset").click();
+  let pending;
+  window.addEventListener("resize",()=>{clearTimeout(pending);pending=setTimeout(()=>{drawScatter();drawCost()},100)});
+}
+init();
+</script></body></html>

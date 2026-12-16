@@ -41,6 +41,7 @@ LATE = ("unit_blend", "redistribute", "penalty", "xy06", *DIRECTION, *VARIANTS[4
 class Checks:
     def __init__(self, st, provider=None, exe=None, root=None):
         self.st, self.provider = st, provider
+        self.op = None
         self.raw = {}
         self.used = {}
         self.tested = {}
@@ -81,19 +82,27 @@ class Checks:
         if (l, i) in self.tested:
             return self.tested[l, i]
         k = self.st.keys[i]
-        record = dict(level=LEVELS[l], cycle=self.round, setting=tag(k))
+        record = dict(
+            protocol="resistant" if self.op else "guarded",
+            level=LEVELS[l],
+            cycle=self.round,
+            setting=tag(k),
+        )
         n = 0
         ratio = np.inf
         passed = True
         worst = "none"
         component = ""
         if l > 0:
+            if self.op is not None:
+                ratio, worst, component = self.op.weakest(l, i)
+                assert ratio >= 1 - 1e-12
             for variant in (*POST, *LATE):
                 current = self.get(k, variant)
                 threshold = self.get(CONTROL[l], variant) if l < 4 else np.full(4, 0.95)
                 n += 1
                 margin = current / threshold
-                if l == 1:
+                if l == 1 and self.op is None:
                     margin[1::2] = np.inf
                 j = margin.argmin()
                 if margin[j] < ratio:
@@ -108,6 +117,7 @@ class Checks:
             passed = False
             reason = "roof"
         record.update(
+            opening_checks=36 if l and self.op is not None else 0,
             checked=n,
             worst=worst,
             component=component,
@@ -146,8 +156,13 @@ class Checks:
 
 
 def certify(st, level, tester):
-    masks = [st.allowed(level, criterion=t) for t in POST]
-    pool = np.logical_and.reduce(masks)
+    if tester.op is None:
+        masks = [st.allowed(level, criterion=t) for t in POST]
+        pool = np.logical_and.reduce(masks)
+    else:
+        from fracture import resistant_post
+
+        pool = resistant_post(st, tester.op, level, POST)
     initial = pool.sum()
     cycles = 0
     while pool.any():
@@ -165,7 +180,14 @@ def certify(st, level, tester):
         best = st.record(i)
         minima = st.cost[ids].min(axis=0)
         assert abs(max(st.cost[i] / minima) - 1 - sc) < 1e-11
+        detail = {}
+        if tester.op is not None:
+            from fracture import DIMS
+
+            detail["minimum_opening"] = tester.op.low[i]
+            detail.update({"p99_" + lab: tester.op.web[i, j] for j, lab in enumerate(DIMS)})
         return dict(
+            **detail,
             level=LEVELS[level],
             status="eligible",
             cycles=cycles,
@@ -183,14 +205,30 @@ def certify(st, level, tester):
 
 def run(st, provider=None, exe=None, cache=None):
     checker = Checks(st, provider, exe, cache)
-    results = []
-    for level in range(5):
-        r = certify(st, level, checker)
-        results.append(r)
-        print(LEVELS[level], r.get("setting", "empty"), r["cycles"], r["ruled_out"], flush=True)
+    from fracture import Opening
+
+    out = {}
+    for name in ("guarded", "resistant"):
+        if name == "resistant":
+            checker.op = Opening(st)
+            checker.tested = {}
+        results = []
+        for level in range(5):
+            r = certify(st, level, checker)
+            results.append(r)
+            print(
+                name,
+                LEVELS[level],
+                r.get("setting", "empty"),
+                r["cycles"],
+                r["ruled_out"],
+                flush=True,
+            )
+        out[name] = results
     checker.save()
-    writecsv(OUT / "guarded.csv", results)
-    return results
+    for name, results in out.items():
+        writecsv(OUT / (name + ".csv"), results)
+    return out
 
 
 if __name__ == "__main__":
