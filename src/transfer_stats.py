@@ -23,6 +23,10 @@ MODELS = {
     "principal": ("a_principal",),
     "layer": ("a_layer",),
     "center": ("a_center",),
+    "direction_K": ("a_K",),
+    "direction_vm": ("a_vm",),
+    "direction_mild": ("a_mild",),
+    "direction_severe": ("a_severe",),
     "process": PROCESS,
     "process_mass": PROCESS + ("estimated_g",),
     "process_K": PROCESS + ("a_stiffness",),
@@ -37,6 +41,8 @@ def rows():
     f = read("data/v2/transfer_fea.csv")
     assert len(v) == len(f) == 74
     result = []
+    tex = {r["shape"][3:]: r for r in read("data/v2/texture_external.csv")}
+    assert len(tex) == 74
     for a in f:
         tag = a["exp"]
         assert v[tag]["path_hash"] == a["path_hash"] and v[tag]["orientation"] == g[tag]["OR"]
@@ -49,7 +55,12 @@ def rows():
             )
             < 1e-12
         )
-        result.append({**v[tag], **g[tag], **a})
+        u = tex[tag]
+        assert u["encoded_sha256"] == a["encoded_sha256"]
+        assert max(float(u[k]) for k in ("residual_axial", "residual_bending")) < 2e-5
+        result.append(
+            {**v[tag], **g[tag], **a, **{k: u[k] for k in ("a_K", "a_vm", "a_mild", "a_severe")}}
+        )
     return result
 
 
@@ -152,6 +163,10 @@ def main():
                 ("S", "area_v1"),
                 ("process_S", "process"),
                 ("process_mass_S", "process_mass"),
+                ("direction_K", "K"),
+                ("direction_vm", "S"),
+                ("direction_mild", "S"),
+                ("direction_severe", "S"),
             ]:
                 delta = err[how, a] - err[how, b]
                 lo, hi = np.quantile(delta[ind].mean(axis=1), [0.025, 0.975])
