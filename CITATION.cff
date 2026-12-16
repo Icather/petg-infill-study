@@ -5,11 +5,11 @@ type: software
 authors:
   - name: "Icather"
     website: "https://github.com/Icather"
-version: "2.0.0"
+version: "2.0.1"
 date-released: "2026-12-17"
 repository-code: "https://github.com/Icather/petg-infill-study"
-url: "https://github.com/Icather/petg-infill-study/releases/tag/v2.0.0"
-abstract: "Bambu Studio time and material estimates with 3,844 paired simulated PETG configurations. Screening and sensitivity results with a call for independent physical tests."
+url: "https://github.com/Icather/petg-infill-study/releases/tag/v2.0.1"
+abstract: "Bambu Studio time and material estimates with 3,844 paired simulated PETG configurations. Revised four-tier A1 process presets, sensitivity analysis and a call for independent physical tests."
 license:
   - 0BSD
   - CC0-1.0
