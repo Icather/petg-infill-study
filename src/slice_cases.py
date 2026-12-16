@@ -142,7 +142,7 @@ def run(exe, cache, conf, case):
                             or (
                                 geo == "block"
                                 and d >= 60
-                                and a in ("gyroid", "honeycomb", "3dhoneycomb")
+                                and a in ("gyroid", "honeycomb", "3dhoneycomb", "hilbertcurve")
                             )
                         )
                         and psutil.virtual_memory().available < 12 * 2**30
