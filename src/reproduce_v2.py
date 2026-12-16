@@ -81,6 +81,7 @@ def plan(a):
         "liu",
         "lopes_density",
         "diagnostics_v2",
+        "identity_v2",
         "figures_v2",
         "equal_response",
         "coupon_summary",

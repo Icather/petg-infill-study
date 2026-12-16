@@ -26,6 +26,8 @@ v2.0.0 各表均为 UTF-8 CSV，以小数点作小数分隔。程序读取时将
 - 主材料网格形状按 (Z, Y, X) 存为小端无符号 16 位整数，厚梁 60 × 60 × 120、薄梁 30 × 60 × 120。除以 16,000 得到每单元挤出体积与单元体积的比，重叠区可能大于 1。见 [voxelize.py](../src/voxelize.py)、[六个样本](../data/v2/sample/voxel/) 和 [分卷说明](v2-reproduce.md)。`clipped_cells` 指超过整数编码范围的单元数，与求解时把材料量截断到 1 的操作分开。
 - [空壳](../data/v2/empty_beams.csv)、[宽面补查](../results/v2/top_audit.csv)、[封闭方板](../results/v2/plates.csv) 及 [开口尺寸消融](../data/slice/size_check.csv) 用途不同。方板试验报告时间和质量，没有把梁的归一化承载当成板的强度。
 
+同一模型的名义设置可能得到完全一致的走线。按两种厚度的组合、单梁、路径或网格层次的计数见[相同走线和网格审计](v2-identity.md)。对照中始终保留各设置自己的耗材、时间和覆盖条件。
+
 ## 响应与判据
 
 原始表 `fea*.csv` 里 `ax`、`bend` 是轴向和弯曲广义刚度。`a_` 与 `b_` 之后的统计量来自规定变形下的局部应力。对每项先除以同尺寸、同模型的实心体刚度，再乘以实心体与该件的应力统计量之比。详见 [criterion.py](../src/criterion.py) 与 [opening.py](../src/opening.py)。
