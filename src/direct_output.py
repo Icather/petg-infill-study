@@ -1,6 +1,6 @@
 """Read Bambu Studio's normal --outputdir result without packaging a sliced 3MF.
 
-Used for one 2D-lattice setting where the separate 3MF export did not finish.
+Used only for the listed cases where the separate 3MF export did not finish.
 The input model, profile, extrusions, placement and CLI slicer are unchanged.
 """
 
@@ -14,7 +14,7 @@ from tempfile import TemporaryDirectory
 
 from slice_cases import SHAPES, box, key, sha
 
-DIRECT = {("thin", 8, 1, "2dlattice", 1)}
+DIRECT = {("thin", 8, 1, "2dlattice", 1), ("thin", 3, 9, "3dhoneycomb", 1)}
 MATCH_FIELDS = """printer_settings_id filament_settings_id filament_max_volumetric_speed
 filament_flow_ratio wall_loops sparse_infill_pattern sparse_infill_density top_shell_layers
 bottom_shell_layers internal_solid_infill_pattern layer_height infill_direction enable_support

@@ -12,6 +12,9 @@ from paths import writecsv
 from slice_cases import ROOT, key, profile, run
 
 SAMPLES = [
+    ("thin", 3, 8, "3dhoneycomb", 1),
+    ("thin", 3, 10, "3dhoneycomb", 1),
+    ("beam", 3, 9, "3dhoneycomb", 1),
     ("thin", 8, 1, "grid", 1),
     ("thin", 6, 1, "2dlattice", 1),
     ("thin", 8, 2, "2dlattice", 1),

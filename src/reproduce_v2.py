@@ -85,12 +85,13 @@ def plan(a):
         "coupon_summary",
         "maps_v2",
         "explorer_v2",
+        "summary_v2",
         "audit_v2",
     ):
         yield step(name)
     yield "tests", ("-m", "unittest", "discover", "-s", "tests_v2")
     if a.demo:
-        yield step("demo_v2")
+        yield step("demo_v2", None, "--all")
     if a.render:
         ch = ("--channel", a.channel) if a.channel else ()
         yield step("paper_v2", None, *ch)

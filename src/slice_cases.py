@@ -123,9 +123,9 @@ def run(exe, cache, conf, case):
         if fp != json.loads(dest.read_text())["config_sha256"]:
             raise ValueError("Use a fresh cache for changed settings")
         return
-    # This profile slices successfully but cannot be packaged in a sliced 3MF.
+    # The listed cases finish slicing when the extra 3MF packaging step is omitted.
     # Keep the exact same project and invoke the CLI's direct output path.
-    if a == "2dlattice":
+    if a in ("2dlattice", "3dhoneycomb"):
         from direct_output import DIRECT, output
 
         if case in DIRECT:

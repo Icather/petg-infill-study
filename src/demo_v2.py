@@ -99,10 +99,14 @@ if __name__ == "__main__":
     p.add_argument("--make", type=Path)
     p.add_argument("--check-only", action="store_true")
     p.add_argument("--threads", type=int, default=4)
-    p.add_argument("--case", choices=DEMOS, action="append")
+    choice = p.add_mutually_exclusive_group()
+    choice.add_argument("--case", choices=DEMOS, action="append")
+    choice.add_argument("--all", action="store_true", help="recompute all six supplied examples")
     args = p.parse_args()
+    if args.threads < 1 or not __debug__:
+        p.error("Use at least one thread, with assertions enabled")
     if args.make:
         make(args.make)
     check()
     if not args.check_only:
-        replicate(args.case or [DEMOS[0]], args.threads)
+        replicate(DEMOS if args.all else (args.case or [DEMOS[0]]), args.threads)
