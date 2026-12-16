@@ -1,0 +1,10 @@
+id,thickness,mode,batch,spool,actual_g,observed_s,width_mm,depth_mm,state,last_clear_N,first_visible_N,peak_N,peak_displacement_mm,first_delamination_N,first_white_N,separation_N,location,failure_mode,lab_temperature_C,lab_RH,movie_sha256,trace_sha256,notes
+Q153143,6,base,,,,,,,,,,,,,,,,,,,,,
+Q164861,6,base,,,,,,,,,,,,,,,,,,,,,
+Q362709,6,base,,,,,,,,,,,,,,,,,,,,,
+Q586269,6,base,,,,,,,,,,,,,,,,,,,,,
+Q627688,6,base,,,,,,,,,,,,,,,,,,,,,
+Q733917,6,base,,,,,,,,,,,,,,,,,,,,,
+Q747106,6,base,,,,,,,,,,,,,,,,,,,,,
+Q801032,6,base,,,,,,,,,,,,,,,,,,,,,
+Q996157,6,base,,,,,,,,,,,,,,,,,,,,,

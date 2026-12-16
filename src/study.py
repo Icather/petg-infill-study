@@ -40,8 +40,8 @@ def feed(path):
         yield from csv.DictReader(f)
 
 
-def merged(full=True, cache=None):
-    """Private preview may select solved cases. Public results always check the full grid."""
+def merged(full=True, cache=None, snapshot=False):
+    """The frozen subset and full grid have separate, explicit input paths."""
     inputdata = {}
     for name in ("runs", "e2", "fine"):
         for r in feed("data/slice/" + name + ".csv"):
@@ -82,7 +82,10 @@ def merged(full=True, cache=None):
             assert r["case"] not in inputdata and r["walls"] == "1"
             inputdata[r["case"]] = r
         assert len(inputdata) == 34944
-    if cache:
+    if snapshot:
+        assert not full and cache is None
+        source = feed("data/v2/snapshot_solve.csv")
+    elif cache:
 
         def subset():
             for p in (Path(cache) / "solve").glob("*.json"):
@@ -113,7 +116,9 @@ def merged(full=True, cache=None):
         obs.update(row)
         solved.add(name)
     assert set(base) == set(SHAPES)
-    if not cache:
+    if snapshot:
+        assert len(solved) == 7688
+    elif not cache:
         assert len(solved) == len(inputdata)
     zero = {(r["shape"], int(r["walls"])): r for r in read("data/v2/empty_beams.csv")}
     for name, r in inputdata.items():

@@ -1,0 +1,1 @@
+sample_id,material,batch,conditioning,printer,nozzle_mm,layer_mm,nozzle_C,orientation,length_mm,width_mm,thickness_mm,walls,pattern,density_pct,top_layers,bottom_layers,test_mode,tension_face,span_or_gauge_mm,rate_mm_min,first_crack_N,peak_N,stop_N,stop_reason,failure_location,observed_s,actual_g,notes

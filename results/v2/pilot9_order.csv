@@ -1,0 +1,10 @@
+slot,id,block,thickness,mode,arm,setting,case,estimate_s,estimate_g
+1,Q747106,1,6,base,comparison,6w-100-concentric,thin_w6_d100_concentric_r1,2899,27.21
+2,Q362709,1,6,base,one,1w-100-hilbertcurve,thin_w1_d100_hilbertcurve_r1,7568,26.86
+3,Q164861,1,6,base,reference,6w-100-hilbertcurve,thin_w6_d100_hilbertcurve_r1,6550,26.88
+4,Q733917,2,6,base,comparison,6w-100-concentric,thin_w6_d100_concentric_r1,2899,27.21
+5,Q801032,2,6,base,one,1w-100-hilbertcurve,thin_w1_d100_hilbertcurve_r1,7568,26.86
+6,Q153143,2,6,base,reference,6w-100-hilbertcurve,thin_w6_d100_hilbertcurve_r1,6550,26.88
+7,Q586269,3,6,base,comparison,6w-100-concentric,thin_w6_d100_concentric_r1,2899,27.21
+8,Q627688,3,6,base,reference,6w-100-hilbertcurve,thin_w6_d100_hilbertcurve_r1,6550,26.88
+9,Q996157,3,6,base,one,1w-100-hilbertcurve,thin_w1_d100_hilbertcurve_r1,7568,26.86

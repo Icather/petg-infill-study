@@ -1,80 +1,45 @@
-# 拓竹 A1 的 PETG 稀疏填充研究
+# 拓竹 A1 打 PETG，填充图案和密度怎么选？
 
-**给定用途，怎样用更少的时间和耗材打印？** 本研究用 Bambu Studio 比较 22 种稀疏填充图案、墙圈数和密度，在两种梁厚度上筛选 3,153 组设置，另用三种外形检查封顶条件。共归档 6,930 次成功离线切片，复核 8 篇论文，并重算一份含 333 个 PETG 拉伸试样的公开数据集。
+**高载试打优先选 6 圈墙、100% 同心。** 在 160 × 24 × 12 mm 平放梁上，相对 6 圈满填希尔伯特，Bambu Studio 估时从 3:58:18 降至 1:26:12，少 2 小时 32 分 06 秒，耗材从 53.53 g 增至 54.36 g。
 
-[阅读 15 页研究报告](docs/report.pdf) · [下载离线交互页](https://github.com/Icather/petg-infill-study/releases/download/v1.0.0/index.html) · [四档结果 CSV](results/final.csv) · [方法和数据字典](docs/method.md) · [复现步骤](docs/reproduce.md)
+> **欢迎有材料试验机、拉伸或弯曲测试条件的朋友贡献实测数据。** 一个工艺的一次完整记录、失败样本、未裂就停止的结果都有价值。[提交数据](https://github.com/Icather/petg-infill-study/issues/new?template=measurements.md) · [记录模板和说明](CONTRIBUTING.md)
 
-> 本项目尚未实打试件。推荐值是在**给定几何门槛与候选范围内**的成本最优试打参数。没有给定实际载荷、允许变形和寿命，无法判定实件强度、表面合格率或安全系数。高载件须按实际方向、接口和工况独立验证。
+本版以离线切片与弹性仿真结题。本项目尚未实测首裂力或最大破坏力。表中时间和克重均为切片估计，五档仅供试打选型，不能当作载荷额定值或安全系数。
 
-## 四种用途先试哪一组
+## 五档建议
 
-统一条件为 Bambu Studio 02.09.02.65、A1、Bambu PETG Basic、0.4 mm 喷嘴、0.20 mm 层高、封闭件顶底各 5 层、45° 名义填充方向。按 160 × 24 mm 的梁平放，长轴沿 X。时间为单件整盘估时，含准备，单位为时、分、秒。质量为 Studio 的耗材估计。
+使用 Bambu Studio 02.09.02.65、A1、PETG Basic、0.4 mm 喷嘴、0.20 mm 层高、顶底各 5 层。两种试样长 160 mm、宽 24 mm，沿 X 平放。图案一栏指稀疏填充，内部实心图案固定为直线。时间含准备，用时按时、分、秒排列。
 
-|用途|墙圈数|稀疏填充|12 mm 厚梁|6 mm 薄梁|
-|:--|--:|:--|--:|--:|
-|外观试装|2|**4% Cross Zag**|00:37:59 · 15.27 g|00:29:43 · 11.79 g|
-|轻载|3|**15% 直线** Rectilinear|00:46:51 · 21.28 g|00:33:17 · 14.19 g|
-|一般承力|4|**30% 立方体** Cubic|00:58:33 · 28.04 g|00:37:57 · 16.87 g|
-|高载|6|**50% 立方体** Cubic|01:13:25 · 37.28 g|00:43:58 · 20.56 g|
+|用途|墙圈|密度与图案|12 mm 厚梁用时 / g|6 mm 厚梁用时 / g|
+|---|---:|---|---:|---:|
+|外观试装|2|4% Cross Zag|0:37:59 / 15.27|0:29:43 / 11.79|
+|轻载|4|8% Cross Zag|0:45:14 / 20.05|0:32:40 / 13.68|
+|一般承力|8|8% 自适应立方体|0:53:15 / 25.35|0:36:04 / 15.85|
+|高载，优先额外复核覆盖|6|100% 同心|1:26:12 / 54.36|0:48:19 / 27.21|
+|超高载|—|样本内无达标组合|—|—|
 
-- **试装几乎并列。** 2 圈 4% 直线在两梁上仅多 3 秒和 1 秒，分别多 0.03 g 和 0.01 g。在 160 × 160 × 40 mm 方块上，直线反而少 13 秒、0.25 g。看重宽顶外观时应先做局部试样。`zig-zag` 对应直线，另有 `line`（线）和 `zigzag`（Zig Zag），三项不同。
-- **后三档都保留了参照。** 用途门槛来自经验工艺，轻载取 3 圈 15% 直线，一般承力取 4 圈 30% 立方体，高载取 6 圈 50% 立方体。删除本档参照但保留门槛后，三档依次改选相同图案的 16%、31%、51%。若只收紧承力几何下限 5%，一般承力转为 4 圈 50% 内六边形。百分比依赖门槛和搜索步长。[参照消融](results/stress.csv) · [四项成本均不超过首选 102% 的候选](results/near.csv)
-- **最优如何定义。** 先检查两梁的顶面支承，承力档逐步增加纵向截面、抗弯及四个面内方向的几何约束。对有机会胜出的设置追加三种外形的封顶检查。分别找出两梁各自最少秒数与最少克数，选择四项中最大相对超额最小的设置。三个额外外形只约束顶面，成本目标仍取两梁。[筛选规则](docs/final-rule.md) · [全部最终非支配点](results/frontier.csv)
+**高载还有一个更省的候选。** 按两梁筛选和四项成本折中，5 圈、90% 同心排第一。厚梁 1:22:10、50.78 g，薄梁 0:47:24、25.96 g。它缺少额外模型复核。6 圈、100% 同心在 17 套模型的四项比较中全部达到希尔伯特参照，6 圈、90% 同心仅通过 13 套。故表中保留满填作为试打首选。[成本筛选](results/v2/screen.csv) · [逐模型复核](results/v2/sensitivity_high.csv)
 
-## 只在网格和希尔伯特之间选什么
+**能否减到一圈墙？** 1 圈满填希尔伯特只通过 8/36 项主拉与层向比较，厚梁估时反而升至 4:41:33。1 圈满填同心通过 36/36 项，但未覆盖全部附加复核。建议保留墙圈，尤其要另查孔边、连接与层向。[单墙对照](results/v2/high_checks.csv)
 
-**限定 25% 时，优先试三角形。** [Lopes 等的 PET-G 研究](https://www.mdpi.com/2073-4360/15/10/2268)中，图 5 的两个三点弯曲破坏力及表 2 的板件估时同时严格居中的有直线和三角形。原研究用 1.2 mm 喷嘴、0.60 mm 层高与 PrusaSlicer，破坏力不能移植给 A1。表中力值由原图柱高换算并取约数。不同设备的两列时间只在各自列内比较。
+**超高载如何理解？** 门槛设为厚薄梁拉伸、弯曲四项指标各达相同几何理想实心模型的 95%。已配对样本中最接近的是 5 圈、100% 同心，最弱项 93.27%。这无法换算为 PETG 的材料理论极限。
 
-|图案|文献估时 h/m³|文献 X 破坏力 kN|文献 Y 破坏力 kN|本研究 A1 每内部层增量 s|
-|:--|--:|--:|--:|--:|
-|网格|846|19.8|14.9|108.58|
-|直线|870|18.6|13.8|106.50|
-|三角形|967|19.1|11.6|112.22|
-|希尔伯特曲线|2,146|6.5|4.7|266.59|
+## 三个容易被忽略的差别
 
-A1 列为 160 × 160 × 38.2 mm、6 圈、1 层底、无顶的对照，整盘估时扣同规格空心再除以 190 个内部层。直线在此例快于网格。再把内部层数固定为 50，比较两种底面和四种墙数，25% 三角形 **7/8** 估时居中，直线 **1/8**。三角形唯一的反例是 40 mm 底面、2 圈墙。尚无相同 A1 工艺下同时验证上述时间与两方向破坏力的试验。[逐项判据](results/lopes.csv) · [墙数配对](results/wall_pairs.csv) · [证据核查](docs/evidence.md)
+- **网格和希尔伯特之间有什么？** 6 圈、25% 下，两种时间和六个主拉指标都严格居中的只有八角螺旋。若再要求四个等效应力指标也都居中，交集为空。[逐项检查](results/v2/between25.csv)
+- **异形件适合同心吗？** 在圆孔、缩颈、开槽、直角臂的 26 个厚度与受力条件里，同心主拉指标超过同密度直线的次数，在 50%、99%、100% 下分别是 3、0、26。满填仅高约 0.2%–1.3%。小差异可能被网格误差和工艺波动淹没。直线指 Rectilinear，配置值为 `zig-zag`。[形状结果](results/v2/shapes.csv) · [满填对照](results/v2/shapes_matched.csv)
+- **小件固定开销有多大？** 另列 [56 组封闭方板](results/v2/plates.csv) 和 [9 组满填对照](results/v2/blocks_high.csv)。160 × 160 × 40 mm 厚块用 6 圈满填，希尔伯特估时 103:49:28，同心 25:41:56，直线 25:28:53。厚块仅做了切片比较。
 
-## 为什么不用一个 40 mm 方块下结论
+## 查看曲线与数据
 
-固定 6 圈、15% 网格、50 个内部层。40 mm 正方形底面，空心基线占总估时 **85.5%**。160 mm 底面则为 **48.0%**。空心基线包括准备、底层、墙、空移和调速。用它估计墙的纯打印时间会出错。
+[22 种图案的厚梁曲线](assets/v2/sample_curves.svg) · [薄梁曲线](assets/v2/sample_thin.svg) · [时间与主拉指标](assets/v2/sample_time.svg) · [同门槛散点图](assets/v2/sample_high.svg) · [文献实验对照](docs/v2-evidence.md)
 
-我们还在 2、4、6、8 圈做了配对，并单独关闭短层冷却降速做离线消融。40 mm、2 圈时，降速给空心件增加 301 秒，给 15% 网格增加 98 秒。相减后的填充增量从 247 秒缩为 44 秒。160 mm 底面的 24 对时间读数均未变。四档建议均保留原冷却策略。[墙数拆分](results/walls.csv) · [48 对冷却结果](results/cooling.csv)
+![相近拉伸指标下的时间与耗材](assets/v2/sample_match.svg)
 
-## 为什么试装没有选 1%
+主切片 34,944 个，另有 1,584 个 Locked Zag 专项切片。**只有 3,844 组设置有完整的厚薄梁配对力学数据**，计 7,688 个切片。停止计算时尚未完成全部密度与墙圈组合，样本也非随机抽取。这里的排名仅适用于已完成的配对集合。外观档只查几何封顶，其他档再按参照筛选，最后使厚薄梁时间和用料相对各自最小值的最大超额最小。计数均为模拟条件数，不能解释成试验通过率。
 
-只看窄梁时，1% 与 2% 的自适应立方体和支撑立方体在四项成本上并列最低。但大方块上的实际切片显示，1% 自适应立方体的首个封顶层有约 121 mm 连续走线远离下层支承，4% Cross Zag 约为 9.4 mm。这个弧长可含转向，不能当成材料的允许桥长。
+[数据与判据](docs/v2-data.md) · [离线复算](docs/v2-reproduce.md) · [3,844 组逐项结果](results/v2/screen_pairs.csv) · [实测方案](docs/v2-trial.md) · [第一版报告](docs/report.pdf) · [版本附件](https://github.com/Icather/petg-infill-study/releases/tag/v2.0.0)
 
-![同一 160 mm 方块封顶前一层的切片路径对比](assets/roof.svg)
+## 开放使用
 
-试装参照为 2 圈 8% 自适应立方体。在大方块上改用 4% Cross Zag，估计从 04:09:25、153.92 g 降到 03:44:39、135.08 g。实际表面质量仍待测试。[追加外形原始表](data/slice/footprint.csv) · [补切记录](data/slice/extra_tops.csv)
-
-## 强度证据和反例
-
-[Saedan 与 Tachajapong 的逐件拉伸数据](https://zenodo.org/records/22892999)包含 111 组工艺，每组同盘 3 件。以组为单位留一验证，分类主效应模型的平均绝对误差为 4.141 MPa。去掉成形方向、墙圈数、密度、图案分别改变 +1.321、+0.828、+0.188、−0.039 MPa。该数据的图案只有直线、网格、立方体。结果反映这个试验范围内的预测信息，不能证明图案无关。[模型消融](results/external_cv.csv)
-
-同密度下的跨图案检查给出了不利证据。用 [Purba 等的 A1 拉伸试验](https://doi.org/10.2991/978-94-6463-982-7_24)比较五种图案，本研究几何指标与其拉伸均值排序的 Spearman 相关为 0。与 Lopes 的 11 种可匹配图案比较，两个弯曲方向的相关中位数为 0.018、−0.177。试件、切片和参数不完全匹配，这些检查不足以验证几何指标对实际强度的排序能力。[完整反例](results/pattern_check.csv)
-
-## 数据与复现
-
-|想核对的内容|入口|
-|:--|:--|
-|参数、公式、筛选与失效边界|[固定工艺](config/a1.json) · [计算方法](docs/method.md) · [实物方案](docs/validation.md)|
-|分析顺序与事后修订|[主设计和 E1](docs/protocol.md) · [E2](docs/extension.md) · [R1](docs/direction-plan.md) · [F1](docs/fine-plan.md) · [外形检查](docs/footprint-plan.md) · [R2](docs/final-rule.md) · [追加消融](docs/stress-plan.md) · [冷却](docs/cooling-plan.md)|
-|可复核记录|[切片统计与哈希](data/slice/) · [公开数据及署名](data/external/README.md) · [派生结果](results/) · [分析代码](src/) · [测试](tests/)|
-|下一轮实物试验|[四档 45 件随机表](protocols/pilot.csv) · [25% 图案 12 件随机表](protocols/matched.csv) · [空白记录表](protocols/)|
-|下载和运行|[版本与附件](https://github.com/Icather/petg-infill-study/releases/tag/v1.0.0) · [复现步骤](docs/reproduce.md) · [离线页源码](docs/index.html)|
-
-归档按作业去重，包含 6,306 次梁切片、28 次软件重复、121 次其他封闭件、401 次开口件、74 次外部工艺重建。重复作业仅检查确定性。原始 G-code、私人工程与第三方论文全文不随仓库分发。交互页下载后用浏览器打开即可离线使用。首页四张卡固定为最终筛选，下面的两梁重算区可单独改变门槛与成本偏好。
-
-```shell
-python -m pip install -r requirements.txt
-python src/reproduce.py
-```
-
-建议使用独立的 Python 3.13 环境。以上命令从存档表重建统计和交互页。新切 12 个代表作业、完整复切、生成 PDF 和浏览器测试见[复现说明](docs/reproduce.md)。
-
-**版本与署名**　v1.0.0 技术报告。使用 OpenAI Codex 辅助分析、编程和写作。未进行第三方预注册、独立签审或同行评审。外部数据按各自许可使用，包含 CC BY 4.0 及带非商业条款的来源，详见[归属和改动](data/external/README.md)。原创部分暂未指定统一再许可条款。
-
-### English abstract
-
-We screened 3,153 Bambu Studio configurations for PETG on a Bambu Lab A1, balancing predicted time and material across two flat beam thicknesses. Additional geometries tested roof support. Wall count, layer cooling, reference removal and sensitivity to geometric thresholds were examined separately. Reanalysis of published tensile and bending experiments exposed poor transfer of toolpath-based rankings across infill patterns at fixed density. The four choices are conditional starting points for physical tests. No specimens were printed in this study.
+原创代码采用 [0BSD](LICENSE)，自有文档、图表和原创仿真数据采用 [CC0 1.0](LICENSE-CC0.txt)。允许商用、修改、再发布，欢迎注明版本。外部论文、数据及衍生图表、软件预设保留原权利和许可，部分来源含非商业条款，见[第三方归属](data/external/README.md)。本项目使用 OpenAI Codex 辅助分析、编程和写作，未经同行评审。

@@ -1,0 +1,184 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1510 925" width="1510" height="925" role="img">
+<title>同一高载门槛下，各图案的最快点</title><desc></desc>
+<style>text{font-family:"Microsoft YaHei","Noto Sans CJK SC","PingFang SC",Arial,sans-serif;font-variant-numeric:tabular-nums}</style>
+<rect x="0" y="0" width="1510" height="925" rx="0" fill="#FFFFFF" stroke="none"/>
+<rect x="30" y="23" width="38" height="5" rx="0" fill="#007B72" stroke="none"/>
+<text x="80" y="31" fill="#007B72" text-anchor="start" font-size="15" font-weight="700" >03   /   MATCHED COSTS</text>
+<text x="30" y="78" fill="#162E3E" text-anchor="start" font-size="33" font-weight="700" >同一高载门槛下，各图案的最快点</text>
+<text x="30" y="111" fill="#526B77" text-anchor="start" font-size="18" font-weight="400" >固定 6 圈墙 · 两梁 36 项拉开与层向指标都达到 6 墙满填希尔伯特 · 12 种图案有可用点</text>
+<line x1="80.00" y1="197.00" x2="80.00" y2="742.00" stroke="#D7E2E5" stroke-width="1"/>
+<text x="80" y="768" fill="#526B77" text-anchor="middle" font-size="16" font-weight="400" >60</text>
+<line x1="162.20" y1="197.00" x2="162.20" y2="742.00" stroke="#D7E2E5" stroke-width="1"/>
+<text x="162.2" y="768" fill="#526B77" text-anchor="middle" font-size="16" font-weight="400" >80</text>
+<line x1="244.40" y1="197.00" x2="244.40" y2="742.00" stroke="#D7E2E5" stroke-width="1"/>
+<text x="244.4" y="768" fill="#526B77" text-anchor="middle" font-size="16" font-weight="400" >100</text>
+<line x1="326.60" y1="197.00" x2="326.60" y2="742.00" stroke="#D7E2E5" stroke-width="1"/>
+<text x="326.6" y="768" fill="#526B77" text-anchor="middle" font-size="16" font-weight="400" >120</text>
+<line x1="408.80" y1="197.00" x2="408.80" y2="742.00" stroke="#D7E2E5" stroke-width="1"/>
+<text x="408.8" y="768" fill="#526B77" text-anchor="middle" font-size="16" font-weight="400" >140</text>
+<line x1="491.00" y1="197.00" x2="491.00" y2="742.00" stroke="#D7E2E5" stroke-width="1"/>
+<text x="491" y="768" fill="#526B77" text-anchor="middle" font-size="16" font-weight="400" >160</text>
+<line x1="573.20" y1="197.00" x2="573.20" y2="742.00" stroke="#D7E2E5" stroke-width="1"/>
+<text x="573.2" y="768" fill="#526B77" text-anchor="middle" font-size="16" font-weight="400" >180</text>
+<line x1="655.40" y1="197.00" x2="655.40" y2="742.00" stroke="#D7E2E5" stroke-width="1"/>
+<text x="655.4" y="768" fill="#526B77" text-anchor="middle" font-size="16" font-weight="400" >200</text>
+<line x1="737.60" y1="197.00" x2="737.60" y2="742.00" stroke="#D7E2E5" stroke-width="1"/>
+<text x="737.6" y="768" fill="#526B77" text-anchor="middle" font-size="16" font-weight="400" >220</text>
+<line x1="819.80" y1="197.00" x2="819.80" y2="742.00" stroke="#D7E2E5" stroke-width="1"/>
+<text x="819.8" y="768" fill="#526B77" text-anchor="middle" font-size="16" font-weight="400" >240</text>
+<line x1="902.00" y1="197.00" x2="902.00" y2="742.00" stroke="#D7E2E5" stroke-width="1"/>
+<text x="902" y="768" fill="#526B77" text-anchor="middle" font-size="16" font-weight="400" >260</text>
+<line x1="80.00" y1="742.00" x2="902.00" y2="742.00" stroke="#D7E2E5" stroke-width="1"/>
+<text x="67" y="747.5" fill="#526B77" text-anchor="end" font-size="16" font-weight="400" >50</text>
+<line x1="80.00" y1="633.00" x2="902.00" y2="633.00" stroke="#D7E2E5" stroke-width="1"/>
+<text x="67" y="638.5" fill="#526B77" text-anchor="end" font-size="16" font-weight="400" >52</text>
+<line x1="80.00" y1="524.00" x2="902.00" y2="524.00" stroke="#D7E2E5" stroke-width="1"/>
+<text x="67" y="529.5" fill="#526B77" text-anchor="end" font-size="16" font-weight="400" >54</text>
+<line x1="80.00" y1="415.00" x2="902.00" y2="415.00" stroke="#D7E2E5" stroke-width="1"/>
+<text x="67" y="420.5" fill="#526B77" text-anchor="end" font-size="16" font-weight="400" >56</text>
+<line x1="80.00" y1="306.00" x2="902.00" y2="306.00" stroke="#D7E2E5" stroke-width="1"/>
+<text x="67" y="311.5" fill="#526B77" text-anchor="end" font-size="16" font-weight="400" >58</text>
+<line x1="80.00" y1="197.00" x2="902.00" y2="197.00" stroke="#D7E2E5" stroke-width="1"/>
+<text x="67" y="202.5" fill="#526B77" text-anchor="end" font-size="16" font-weight="400" >60</text>
+<text x="78" y="173" fill="#526B77" text-anchor="start" font-size="17" font-weight="600" >12 mm 梁估计耗材（g）</text>
+<text x="491" y="799" fill="#526B77" text-anchor="middle" font-size="17" font-weight="600" >12 mm 梁整件估时（min）</text>
+<line x1="80.00" y1="742.00" x2="902.00" y2="742.00" stroke="#526B77" stroke-width="1"/>
+<line x1="80.00" y1="197.00" x2="80.00" y2="742.00" stroke="#526B77" stroke-width="1"/>
+<text x="959" y="160" fill="#526B77" text-anchor="start" font-size="16" font-weight="600" >#</text>
+<text x="993" y="160" fill="#526B77" text-anchor="start" font-size="16" font-weight="600" >图案</text>
+<text x="1218" y="160" fill="#526B77" text-anchor="end" font-size="16" font-weight="600" >墙 / %</text>
+<text x="1314" y="160" fill="#526B77" text-anchor="end" font-size="16" font-weight="600" >min</text>
+<text x="1391" y="160" fill="#526B77" text-anchor="end" font-size="16" font-weight="600" >g</text>
+<text x="1475" y="160" fill="#526B77" text-anchor="end" font-size="16" font-weight="600" >R %</text>
+<line x1="950.00" y1="172.00" x2="1477.00" y2="172.00" stroke="#D7E2E5" stroke-width="1"/>
+<text x="959" y="192" fill="#007B72" text-anchor="start" font-size="16" font-weight="650" >01</text>
+<text x="993" y="192" fill="#007B72" text-anchor="start" font-size="16" font-weight="650" >同心</text>
+<text x="1218" y="192" fill="#162E3E" text-anchor="end" font-size="16" font-weight="400" >6 / 90</text>
+<text x="1314" y="192" fill="#162E3E" text-anchor="end" font-size="16" font-weight="400" >82.7</text>
+<text x="1391" y="192" fill="#162E3E" text-anchor="end" font-size="16" font-weight="400" >50.81</text>
+<text x="1475" y="192" fill="#162E3E" text-anchor="end" font-size="16" font-weight="400" >100.3</text>
+<rect x="950" y="208" width="532" height="35" rx="0" fill="#F2F7F7" stroke="none"/>
+<text x="959" y="227" fill="#4E6476" text-anchor="start" font-size="16" font-weight="650" >02</text>
+<text x="993" y="227" fill="#4E6476" text-anchor="start" font-size="16" font-weight="650" >直线排列</text>
+<text x="1218" y="227" fill="#162E3E" text-anchor="end" font-size="16" font-weight="400" >6 / 90</text>
+<text x="1314" y="227" fill="#162E3E" text-anchor="end" font-size="16" font-weight="400" >89.8</text>
+<text x="1391" y="227" fill="#162E3E" text-anchor="end" font-size="16" font-weight="400" >51.22</text>
+<text x="1475" y="227" fill="#162E3E" text-anchor="end" font-size="16" font-weight="400" >100.4</text>
+<text x="959" y="262" fill="#A5225A" text-anchor="start" font-size="16" font-weight="650" >03</text>
+<text x="993" y="262" fill="#A5225A" text-anchor="start" font-size="16" font-weight="650" >直线</text>
+<text x="1218" y="262" fill="#162E3E" text-anchor="end" font-size="16" font-weight="400" >6 / 90</text>
+<text x="1314" y="262" fill="#162E3E" text-anchor="end" font-size="16" font-weight="400" >89.8</text>
+<text x="1391" y="262" fill="#162E3E" text-anchor="end" font-size="16" font-weight="400" >51.22</text>
+<text x="1475" y="262" fill="#162E3E" text-anchor="end" font-size="16" font-weight="400" >100.5</text>
+<rect x="950" y="278" width="532" height="35" rx="0" fill="#F2F7F7" stroke="none"/>
+<text x="959" y="297" fill="#4E6476" text-anchor="start" font-size="16" font-weight="650" >04</text>
+<text x="993" y="297" fill="#4E6476" text-anchor="start" font-size="16" font-weight="650" >Zig Zag</text>
+<text x="1218" y="297" fill="#162E3E" text-anchor="end" font-size="16" font-weight="400" >6 / 90</text>
+<text x="1314" y="297" fill="#162E3E" text-anchor="end" font-size="16" font-weight="400" >89.8</text>
+<text x="1391" y="297" fill="#162E3E" text-anchor="end" font-size="16" font-weight="400" >51.22</text>
+<text x="1475" y="297" fill="#162E3E" text-anchor="end" font-size="16" font-weight="400" >100.5</text>
+<text x="959" y="332" fill="#4E6476" text-anchor="start" font-size="16" font-weight="650" >05</text>
+<text x="993" y="332" fill="#4E6476" text-anchor="start" font-size="16" font-weight="650" >Cross Zag</text>
+<text x="1218" y="332" fill="#162E3E" text-anchor="end" font-size="16" font-weight="400" >6 / 90</text>
+<text x="1314" y="332" fill="#162E3E" text-anchor="end" font-size="16" font-weight="400" >89.8</text>
+<text x="1391" y="332" fill="#162E3E" text-anchor="end" font-size="16" font-weight="400" >51.22</text>
+<text x="1475" y="332" fill="#162E3E" text-anchor="end" font-size="16" font-weight="400" >100.5</text>
+<rect x="950" y="348" width="532" height="35" rx="0" fill="#F2F7F7" stroke="none"/>
+<text x="959" y="367" fill="#4E6476" text-anchor="start" font-size="16" font-weight="650" >06</text>
+<text x="993" y="367" fill="#4E6476" text-anchor="start" font-size="16" font-weight="650" >线</text>
+<text x="1218" y="367" fill="#162E3E" text-anchor="end" font-size="16" font-weight="400" >6 / 90</text>
+<text x="1314" y="367" fill="#162E3E" text-anchor="end" font-size="16" font-weight="400" >90.2</text>
+<text x="1391" y="367" fill="#162E3E" text-anchor="end" font-size="16" font-weight="400" >51.59</text>
+<text x="1475" y="367" fill="#162E3E" text-anchor="end" font-size="16" font-weight="400" >100.6</text>
+<text x="959" y="402" fill="#4E6476" text-anchor="start" font-size="16" font-weight="650" >07</text>
+<text x="993" y="402" fill="#4E6476" text-anchor="start" font-size="16" font-weight="650" >蜂窝</text>
+<text x="1218" y="402" fill="#162E3E" text-anchor="end" font-size="16" font-weight="400" >6 / 99</text>
+<text x="1314" y="402" fill="#162E3E" text-anchor="end" font-size="16" font-weight="400" >104.1</text>
+<text x="1391" y="402" fill="#162E3E" text-anchor="end" font-size="16" font-weight="400" >54.18</text>
+<text x="1475" y="402" fill="#162E3E" text-anchor="end" font-size="16" font-weight="400" >102.6</text>
+<rect x="950" y="418" width="532" height="35" rx="0" fill="#F2F7F7" stroke="none"/>
+<text x="959" y="437" fill="#4E6476" text-anchor="start" font-size="16" font-weight="650" >08</text>
+<text x="993" y="437" fill="#4E6476" text-anchor="start" font-size="16" font-weight="650" >Locked Zag</text>
+<text x="1218" y="437" fill="#162E3E" text-anchor="end" font-size="16" font-weight="400" >6 / 8</text>
+<text x="1314" y="437" fill="#162E3E" text-anchor="end" font-size="16" font-weight="400" >115.9</text>
+<text x="1391" y="437" fill="#162E3E" text-anchor="end" font-size="16" font-weight="400" >58.59</text>
+<text x="1475" y="437" fill="#162E3E" text-anchor="end" font-size="16" font-weight="400" >103.1</text>
+<text x="959" y="472" fill="#4E6476" text-anchor="start" font-size="16" font-weight="650" >09</text>
+<text x="993" y="472" fill="#4E6476" text-anchor="start" font-size="16" font-weight="650" >交叉层叠</text>
+<text x="1218" y="472" fill="#162E3E" text-anchor="end" font-size="16" font-weight="400" >6 / 95</text>
+<text x="1314" y="472" fill="#162E3E" text-anchor="end" font-size="16" font-weight="400" >123.9</text>
+<text x="1391" y="472" fill="#162E3E" text-anchor="end" font-size="16" font-weight="400" >51.44</text>
+<text x="1475" y="472" fill="#162E3E" text-anchor="end" font-size="16" font-weight="400" >100.4</text>
+<rect x="950" y="488" width="532" height="35" rx="0" fill="#F2F7F7" stroke="none"/>
+<text x="959" y="507" fill="#4E6476" text-anchor="start" font-size="16" font-weight="650" >10</text>
+<text x="993" y="507" fill="#4E6476" text-anchor="start" font-size="16" font-weight="650" >3D 蜂窝</text>
+<text x="1218" y="507" fill="#162E3E" text-anchor="end" font-size="16" font-weight="400" >6 / 90</text>
+<text x="1314" y="507" fill="#162E3E" text-anchor="end" font-size="16" font-weight="400" >216.5</text>
+<text x="1391" y="507" fill="#162E3E" text-anchor="end" font-size="16" font-weight="400" >51.24</text>
+<text x="1475" y="507" fill="#162E3E" text-anchor="end" font-size="16" font-weight="400" >100.1</text>
+<text x="959" y="542" fill="#4E6476" text-anchor="start" font-size="16" font-weight="650" >11</text>
+<text x="993" y="542" fill="#4E6476" text-anchor="start" font-size="16" font-weight="650" >螺旋体</text>
+<text x="1218" y="542" fill="#162E3E" text-anchor="end" font-size="16" font-weight="400" >6 / 98</text>
+<text x="1314" y="542" fill="#162E3E" text-anchor="end" font-size="16" font-weight="400" >218.6</text>
+<text x="1391" y="542" fill="#162E3E" text-anchor="end" font-size="16" font-weight="400" >51.11</text>
+<text x="1475" y="542" fill="#162E3E" text-anchor="end" font-size="16" font-weight="400" >100.0</text>
+<rect x="950" y="558" width="532" height="35" rx="0" fill="#F2F7F7" stroke="none"/>
+<text x="959" y="577" fill="#BB4D17" text-anchor="start" font-size="16" font-weight="650" >12</text>
+<text x="993" y="577" fill="#BB4D17" text-anchor="start" font-size="16" font-weight="650" >希尔伯特曲线</text>
+<text x="1218" y="577" fill="#162E3E" text-anchor="end" font-size="16" font-weight="400" >6 / 100</text>
+<text x="1314" y="577" fill="#162E3E" text-anchor="end" font-size="16" font-weight="400" >238.3</text>
+<text x="1391" y="577" fill="#162E3E" text-anchor="end" font-size="16" font-weight="400" >53.53</text>
+<text x="1475" y="577" fill="#162E3E" text-anchor="end" font-size="16" font-weight="400" >100.0</text>
+<line x1="173.30" y1="697.85" x2="173.30" y2="675.85" stroke="#007B72" stroke-width="1.2"/>
+<line x1="202.55" y1="675.51" x2="202.55" y2="697.51" stroke="#4E6476" stroke-width="1.2"/>
+<line x1="202.55" y1="675.51" x2="223.47" y2="668.71" stroke="#A5225A" stroke-width="1.2"/>
+<line x1="202.55" y1="675.51" x2="190.80" y2="639.37" stroke="#4E6476" stroke-width="1.2"/>
+<line x1="202.61" y1="675.51" x2="229.65" y2="638.30" stroke="#4E6476" stroke-width="1.2"/>
+<line x1="204.19" y1="655.34" x2="204.19" y2="609.34" stroke="#4E6476" stroke-width="1.2"/>
+<line x1="261.25" y1="514.19" x2="261.25" y2="492.19" stroke="#4E6476" stroke-width="1.2"/>
+<line x1="309.75" y1="273.84" x2="309.75" y2="251.84" stroke="#4E6476" stroke-width="1.2"/>
+<line x1="342.77" y1="663.52" x2="342.77" y2="641.52" stroke="#4E6476" stroke-width="1.2"/>
+<line x1="723.22" y1="674.42" x2="723.22" y2="652.42" stroke="#4E6476" stroke-width="1.2"/>
+<line x1="731.85" y1="681.50" x2="731.85" y2="703.50" stroke="#4E6476" stroke-width="1.2"/>
+<line x1="812.81" y1="549.61" x2="812.81" y2="527.61" stroke="#BB4D17" stroke-width="1.2"/>
+<circle cx="173.30" cy="697.85" r="5" fill="#007B72" stroke="#FFFFFF" stroke-width="1.2" opacity="1"/>
+<circle cx="202.55" cy="675.51" r="5" fill="#4E6476" stroke="#FFFFFF" stroke-width="1.2" opacity="1"/>
+<circle cx="202.55" cy="675.51" r="5" fill="#A5225A" stroke="#FFFFFF" stroke-width="1.2" opacity="1"/>
+<circle cx="202.55" cy="675.51" r="5" fill="#4E6476" stroke="#FFFFFF" stroke-width="1.2" opacity="1"/>
+<circle cx="202.61" cy="675.51" r="5" fill="#4E6476" stroke="#FFFFFF" stroke-width="1.2" opacity="1"/>
+<circle cx="204.19" cy="655.34" r="5" fill="#4E6476" stroke="#FFFFFF" stroke-width="1.2" opacity="1"/>
+<circle cx="261.25" cy="514.19" r="5" fill="#4E6476" stroke="#FFFFFF" stroke-width="1.2" opacity="1"/>
+<circle cx="309.75" cy="273.84" r="5" fill="#4E6476" stroke="#FFFFFF" stroke-width="1.2" opacity="1"/>
+<circle cx="342.77" cy="663.52" r="5" fill="#4E6476" stroke="#FFFFFF" stroke-width="1.2" opacity="1"/>
+<circle cx="723.22" cy="674.42" r="5" fill="#4E6476" stroke="#FFFFFF" stroke-width="1.2" opacity="1"/>
+<circle cx="731.85" cy="681.50" r="5" fill="#4E6476" stroke="#FFFFFF" stroke-width="1.2" opacity="1"/>
+<circle cx="812.81" cy="549.61" r="5" fill="#BB4D17" stroke="#FFFFFF" stroke-width="1.2" opacity="1"/>
+<circle cx="173.30" cy="675.85" r="13" fill="#007B72" stroke="#FFFFFF" stroke-width="1.1" opacity="1"/>
+<text x="173.297" y="680.355" fill="#FFFFFF" text-anchor="middle" font-size="13" font-weight="700" >01</text>
+<circle cx="202.55" cy="697.51" r="13" fill="#4E6476" stroke="#FFFFFF" stroke-width="1.1" opacity="1"/>
+<text x="202.546" y="702.01" fill="#FFFFFF" text-anchor="middle" font-size="13" font-weight="700" >02</text>
+<circle cx="223.47" cy="668.71" r="13" fill="#A5225A" stroke="#FFFFFF" stroke-width="1.1" opacity="1"/>
+<text x="223.47" y="673.212" fill="#FFFFFF" text-anchor="middle" font-size="13" font-weight="700" >03</text>
+<circle cx="190.80" cy="639.37" r="13" fill="#4E6476" stroke="#FFFFFF" stroke-width="1.1" opacity="1"/>
+<text x="190.804" y="643.87" fill="#FFFFFF" text-anchor="middle" font-size="13" font-weight="700" >04</text>
+<circle cx="229.65" cy="638.30" r="13" fill="#4E6476" stroke="#FFFFFF" stroke-width="1.1" opacity="1"/>
+<text x="229.653" y="642.795" fill="#FFFFFF" text-anchor="middle" font-size="13" font-weight="700" >05</text>
+<circle cx="204.19" cy="609.34" r="13" fill="#4E6476" stroke="#FFFFFF" stroke-width="1.1" opacity="1"/>
+<text x="204.191" y="613.845" fill="#FFFFFF" text-anchor="middle" font-size="13" font-weight="700" >06</text>
+<circle cx="261.25" cy="492.19" r="13" fill="#4E6476" stroke="#FFFFFF" stroke-width="1.1" opacity="1"/>
+<text x="261.251" y="496.69" fill="#FFFFFF" text-anchor="middle" font-size="13" font-weight="700" >07</text>
+<circle cx="309.75" cy="251.84" r="13" fill="#4E6476" stroke="#FFFFFF" stroke-width="1.1" opacity="1"/>
+<text x="309.749" y="256.345" fill="#FFFFFF" text-anchor="middle" font-size="13" font-weight="700" >08</text>
+<circle cx="342.77" cy="641.52" r="13" fill="#4E6476" stroke="#FFFFFF" stroke-width="1.1" opacity="1"/>
+<text x="342.766" y="646.02" fill="#FFFFFF" text-anchor="middle" font-size="13" font-weight="700" >09</text>
+<circle cx="723.22" cy="652.42" r="13" fill="#4E6476" stroke="#FFFFFF" stroke-width="1.1" opacity="1"/>
+<text x="723.215" y="656.92" fill="#FFFFFF" text-anchor="middle" font-size="13" font-weight="700" >10</text>
+<circle cx="731.85" cy="703.50" r="13" fill="#4E6476" stroke="#FFFFFF" stroke-width="1.1" opacity="1"/>
+<text x="731.846" y="708.005" fill="#FFFFFF" text-anchor="middle" font-size="13" font-weight="700" >11</text>
+<circle cx="812.81" cy="527.61" r="13" fill="#BB4D17" stroke="#FFFFFF" stroke-width="1.1" opacity="1"/>
+<text x="812.813" y="532.115" fill="#FFFFFF" text-anchor="middle" font-size="13" font-weight="700" >12</text>
+<text x="80" y="838" fill="#526B77" text-anchor="start" font-size="16" font-weight="400" >R 为36项承载相对对应参照的最小比例，100% 恰好过线。</text>
+<line x1="30.00" y1="869.00" x2="1480.00" y2="869.00" stroke="#D7E2E5" stroke-width="1"/>
+<text x="30" y="901" fill="#526B77" text-anchor="start" font-size="15" font-weight="400" >按 12 mm 梁最短估时选点和编号。已检查封顶几何。Locked Zag 的表皮与骨架均为 100%。</text>
+<text x="1480" y="901" fill="#162E3E" text-anchor="end" font-size="15" font-weight="700" >PETG    /    v2.0.0</text>
+</svg>

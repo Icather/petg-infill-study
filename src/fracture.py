@@ -21,20 +21,22 @@ def fields(row):
 class Opening:
     """Self-consistent indices per reference, shape, load direction and tail definition."""
 
-    def __init__(self, st, locked=False):
+    def __init__(self, st, locked=False, snapshot=False):
         self.st = st
         n = st.n
         self.value = np.full((n, 2, 3, len(RULES)), np.nan)
         base = {
-            r["shape"]: r for r in feed("data/v2/opening.csv") if r["case"].startswith("ideal_")
+            r["shape"]: r for r in feed("data/v2/snapshot_opening.csv" if snapshot else "data/v2/opening.csv") if r["case"].startswith("ideal_")
         }
         assert len(base) == 2
         self.solid = np.stack([fields(base[s]) for s in SHAPES])
         which = {r["case"]: (i, j) for i, pair in enumerate(st.rows) for j, r in enumerate(pair)}
         files = ("_locked", "_one_locked") if locked else ("", "_integer", "_one")
-        for arm in files:
+        for arm in (("",) if snapshot else files):
             f = "data/v2/fea" + arm + ".csv"
             a = "data/v2/opening" + arm + ".csv"
+            if snapshot:
+                f, a = "data/v2/snapshot_solve.csv", "data/v2/snapshot_opening.csv"
             for result, r in zip(feed(f), feed(a), strict=True):
                 assert all(
                     result[k] == r[k]

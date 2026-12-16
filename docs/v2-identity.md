@@ -22,6 +22,6 @@
 - 同一图案、同一墙数的相邻 1 个百分点变化中，有 157 处在两种梁厚上都没有改变提取路径。按网格比较时为 326 处。平台段会使按强度反求密度没有唯一解。因此保留整数点，插值只描述相邻段，不能据此认定存在唯一的最佳密度。
 - 693 个包含重复计算网格的单梁组逐一核对两项主指标与 18 项张开和层向指标。在网格相同但路径不同的情况下，仍按各自切片的时间、用料、封顶和方向模型筛选。不同构件的工作范围也不沿用这两根梁的等价分组。
 
-[计数总表](../results/v2/identity.csv) · [重复组成员](../results/v2/identity_members.csv) · [逐墙数和图案的密度覆盖](../results/v2/identity_profiles.csv) · [同网格力学复核](../results/v2/identity_response.csv)
+[计数总表](../results/v2/identity.csv) · [重复组成员](../results/v2/identity_members.csv) · [逐墙数和图案的密度覆盖](../results/v2/identity_profiles.csv)
 
-运行 `python src/identity_v2.py --geometry-only` 只需切片表。移除开关会再从主力学与张开表复核相同计算网格。`group` 仅在同一 `arm`、`scope` 和 `stage` 内唯一。`adjacent_equal` 统计相邻密度对，非连续重复仅计入组成员。
+运行 `python src/identity_v2.py --geometry-only` 只需切片表。移除开关需要本次未完成的全量力学与张开表。`group` 仅在同一 `arm`、`scope` 和 `stage` 内唯一。`adjacent_equal` 统计相邻密度对，非连续重复仅计入组成员。
